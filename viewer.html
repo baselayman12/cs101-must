@@ -34,6 +34,56 @@
   var file = params.get('file');
   var title = params.get('title');
   var startPage = parseInt(params.get('page') || '0', 10);
+  var docKey = params.get('doc');
+  var back = params.get('back');
+  if (back) document.querySelector('.viewer-bar a.vbtn').setAttribute('href', back);
+
+  // Documents shown as pre-rendered page images (crisp Arabic, no PDF text shaping)
+  var DOCS = {
+    'answer-key': { dir: 'files/key/', pages: 15, title: 'مفتاح الإجابة', pdf: 'files/answer-key.pdf' }
+  };
+
+  if (docKey && DOCS[docKey]) {
+    var D = DOCS[docKey];
+    var pagesEl = document.getElementById('pages');
+    var st = document.getElementById('vstatus');
+    document.getElementById('vtitle').textContent = title || D.title;
+    document.title = (title || D.title) + ' — CS 101';
+    document.getElementById('dl').href = D.pdf;
+    var style = document.createElement('style');
+    style.textContent = '#pages img{width:860px;max-width:100%;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#fff}#pages{z-index:1}';
+    document.head.appendChild(style);
+    var imgs = [];
+    for (var i = 1; i <= D.pages; i++) {
+      var im = document.createElement('img');
+      im.src = D.dir + 'p' + (i < 10 ? '0' : '') + i + '.jpg';
+      im.alt = 'صفحة ' + i;
+      im.loading = i <= 3 ? 'eager' : 'lazy';
+      im.setAttribute('data-page', i);
+      pagesEl.appendChild(im);
+      imgs.push(im);
+    }
+    st.remove();
+    var iscale = 1;
+    var ilabel = document.getElementById('zoomlabel');
+    function iwidth() { return Math.round(Math.min(document.documentElement.clientWidth - 24, 860) * iscale); }
+    function iapply() {
+      var w = iwidth();
+      imgs.forEach(function (x) { x.style.width = w + 'px'; x.style.maxWidth = 'none'; });
+      pagesEl.style.overflowX = iscale > 1 ? 'auto' : 'visible';
+      ilabel.textContent = Math.round(iscale * 100) + '%';
+    }
+    iapply();
+    document.getElementById('zoomin').addEventListener('click', function () { iscale = Math.min(2.5, iscale + 0.25); iapply(); });
+    document.getElementById('zoomout').addEventListener('click', function () { iscale = Math.max(0.6, iscale - 0.25); iapply(); });
+    if (startPage > 0) {
+      setTimeout(function () {
+        var t = pagesEl.querySelector('img[data-page="' + startPage + '"]');
+        if (t) t.scrollIntoView({ block: 'start' });
+      }, 400);
+    }
+    return;
+  }
   var status = document.getElementById('vstatus');
   var pagesEl = document.getElementById('pages');
   var dl = document.getElementById('dl');
