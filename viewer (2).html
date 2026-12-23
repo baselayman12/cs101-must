@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قارئ السلايدات — CS 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="viewer-body">
+
+<div class="viewer-bar">
+  <a class="vbtn" href="lectures.html" aria-label="رجوع">→</a>
+  <div class="title" id="vtitle">السلايدات</div>
+  <div class="grp">
+    <button class="vbtn" id="zoomout" aria-label="تصغير">−</button>
+    <span class="vbtn" id="zoomlabel" style="pointer-events:none">100%</span>
+    <button class="vbtn" id="zoomin" aria-label="تكبير">+</button>
+  </div>
+  <div class="grp">
+    <a class="vbtn" id="dl" href="#" download>تحميل</a>
+  </div>
+</div>
+
+<div id="pages"></div>
+<div id="vstatus">جاري تحميل السلايدات…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var file = params.get('file');
+  var title = params.get('title');
+  var startPage = parseInt(params.get('page') || '0', 10);
+  var docKey = params.get('doc');
+  var back = params.get('back');
+  if (back) document.querySelector('.viewer-bar a.vbtn').setAttribute('href', back);
+
+  // Documents shown as pre-rendered page images (crisp Arabic, no PDF text shaping)
+  var DOCS = {
+    'answer-key': { dir: 'files/key/', pages: 15, title: 'مفتاح الإجابة', pdf: 'files/answer-key.pdf' },
+    'html-css': { view: 'files/raster/html-css-review.pdf', pdf: 'files/html-css-review.pdf', pages: 38, title: 'مراجعة HTML و CSS' },
+    'summary': { view: 'files/raster/summary.pdf', pdf: 'files/summary.pdf', pages: 17, title: 'ملخص المادة كامل' },
+    'question-bank': { view: 'files/raster/question-bank.pdf', pdf: 'files/question-bank.pdf', pages: 20, title: 'بنك أسئلة — ١٠٠ سؤال' },
+    'practice-exam': { view: 'files/raster/practice-exam.pdf', pdf: 'files/practice-exam.pdf', pages: 7, title: 'امتحان تدريبي — ٤٠ سؤال' },
+    'sql-practice': { view: 'files/raster/sql-practice.pdf', pdf: 'files/sql-practice.pdf', pages: 8, title: 'تدريب SQL — ٣٦ سؤال' }
+  };
+
+  var dlTarget = null;
+  if (docKey && DOCS[docKey] && DOCS[docKey].view) {
+    var DV = DOCS[docKey];
+    file = DV.view;
+    dlTarget = DV.pdf;
+    if (!title) title = DV.title;
+  }
+  if (docKey && DOCS[docKey] && !DOCS[docKey].view) {
+    var D = DOCS[docKey];
+    var pagesEl = document.getElementById('pages');
+    var st = document.getElementById('vstatus');
+    document.getElementById('vtitle').textContent = title || D.title;
+    document.title = (title || D.title) + ' — CS 101';
+    document.getElementById('dl').href = D.pdf;
+    var style = document.createElement('style');
+    style.textContent = '#pages img{width:860px;max-width:100%;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#fff}#pages{z-index:1}';
+    document.head.appendChild(style);
+    var imgs = [];
+    for (var i = 1; i <= D.pages; i++) {
+      var im = document.createElement('img');
+      im.src = D.dir + 'p' + (i < 10 ? '0' : '') + i + '.jpg';
+      im.alt = 'صفحة ' + i;
+      im.loading = i <= 3 ? 'eager' : 'lazy';
+      im.setAttribute('data-page', i);
+      pagesEl.appendChild(im);
+      imgs.push(im);
+    }
+    st.remove();
+    var iscale = 1;
+    var ilabel = document.getElementById('zoomlabel');
+    function iwidth() { return Math.round(Math.min(document.documentElement.clientWidth - 24, 860) * iscale); }
+    function iapply() {
+      var w = iwidth();
+      imgs.forEach(function (x) { x.style.width = w + 'px'; x.style.maxWidth = 'none'; });
+      pagesEl.style.overflowX = iscale > 1 ? 'auto' : 'visible';
+      ilabel.textContent = Math.round(iscale * 100) + '%';
+    }
+    iapply();
+    document.getElementById('zoomin').addEventListener('click', function () { iscale = Math.min(2.5, iscale + 0.25); iapply(); });
+    document.getElementById('zoomout').addEventListener('click', function () { iscale = Math.max(0.6, iscale - 0.25); iapply(); });
+    if (startPage > 0) {
+      setTimeout(function () {
+        var t = pagesEl.querySelector('img[data-page="' + startPage + '"]');
+        if (t) t.scrollIntoView({ block: 'start' });
+      }, 400);
+    }
+    return;
+  }
+  var status = document.getElementById('vstatus');
+  var pagesEl = document.getElementById('pages');
+  var dl = document.getElementById('dl');
+
+  if (!file) {
+    status.textContent = 'مفيش ملف محدد.';
+    return;
+  }
+  if (title) {
+    document.getElementById('vtitle').textContent = title;
+    document.title = title + ' — CS 101';
+  }
+  dl.href = dlTarget || file;
+
+  if (!window.pdfjsLib) {
+    status.innerHTML = 'مش قادر أحمّل قارئ الـ PDF دلوقتي.<br><a href="' + file + '" style="color:#f0cd8a">افتح الملف مباشرة</a>';
+    return;
+  }
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  var doc = null;
+  var scale = 1;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var queue = [];
+  var busy = false;
+
+  function width() {
+    return Math.min(document.documentElement.clientWidth - 24, 980);
+  }
+
+  function renderQueue() {
+    if (busy || !queue.length) return;
+    busy = true;
+    var job = queue.shift();
+    try {
+      var base = job.page.getViewport({ scale: 1 });
+      var s = (width() / base.width) * scale * dpr;
+      var vp = job.page.getViewport({ scale: s });
+      var canvas = job.canvas;
+      canvas.width = Math.floor(vp.width);
+      canvas.height = Math.floor(vp.height);
+      canvas.style.width = Math.floor(vp.width / dpr) + 'px';
+      canvas.style.height = 'auto';
+      job.page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise.then(function () {
+        busy = false;
+        renderQueue();
+      }).catch(function () {
+        busy = false;
+        renderQueue();
+      });
+    } catch (e) {
+      busy = false;
+      renderQueue();
+    }
+  }
+
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      io.unobserve(el);
+      var n = parseInt(el.getAttribute('data-page'), 10);
+      doc.getPage(n).then(function (page) {
+        var canvas = document.createElement('canvas');
+        canvas.setAttribute('data-page', n);
+        el.replaceWith(canvas);
+        queue.push({ page: page, canvas: canvas });
+        renderQueue();
+      });
+    });
+  }, { rootMargin: '600px 0px' }) : null;
+
+  pdfjsLib.getDocument(file).promise.then(function (pdf) {
+    doc = pdf;
+    status.remove();
+    for (var i = 1; i <= pdf.numPages; i++) {
+      var ph = document.createElement('div');
+      ph.className = 'pg-ph';
+      ph.setAttribute('data-page', i);
+      pagesEl.appendChild(ph);
+      if (io) io.observe(ph);
+    }
+    if (startPage > 0) {
+      setTimeout(function () {
+        var t = pagesEl.querySelector('[data-page="' + startPage + '"]');
+        if (t) t.scrollIntoView({ block: 'start' });
+      }, 600);
+    }
+    if (!io) {
+      // fallback: render everything
+      var all = pagesEl.querySelectorAll('.pg-ph');
+      for (var j = 0; j < all.length; j++) {
+        (function (el) {
+          var n = parseInt(el.getAttribute('data-page'), 10);
+          pdf.getPage(n).then(function (page) {
+            var canvas = document.createElement('canvas');
+            el.replaceWith(canvas);
+            queue.push({ page: page, canvas: canvas });
+            renderQueue();
+          });
+        })(all[j]);
+      }
+    }
+  }).catch(function () {
+    status.innerHTML = 'مش قادر أفتح الملف هنا.<br><a href="' + file + '" style="color:#f0cd8a">افتح الـ PDF مباشرة</a>';
+  });
+
+  var label = document.getElementById('zoomlabel');
+  function setScale(v) {
+    scale = Math.max(0.6, Math.min(2, v));
+    label.textContent = Math.round(scale * 100) + '%';
+    pagesEl.innerHTML = '';
+    queue.length = 0;
+    busy = false;
+    if (!doc) return;
+    for (var i = 1; i <= doc.numPages; i++) {
+      var ph = document.createElement('div');
+      ph.className = 'pg-ph';
+      ph.setAttribute('data-page', i);
+      pagesEl.appendChild(ph);
+      if (io) io.observe(ph);
+    }
+  }
+  document.getElementById('zoomin').addEventListener('click', function () { setScale(scale + 0.2); });
+  document.getElementById('zoomout').addEventListener('click', function () { setScale(scale - 0.2); });
+})();
+</script>
+</body>
+</html>

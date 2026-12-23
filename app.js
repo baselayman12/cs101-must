@@ -16,6 +16,17 @@
     drawer.appendChild(b);
   }
 
+  // HTML & CSS link, placed between SQL and الأسئلة
+  [document.querySelector('.nav-links'), drawer].forEach(function (box) {
+    if (!box || box.querySelector('a[href$="html-css.html"]')) return;
+    var l = document.createElement('a');
+    l.href = 'html-css.html';
+    l.textContent = 'HTML & CSS';
+    if (location.pathname.indexOf('html-css.html') > -1) l.setAttribute('aria-current', 'page');
+    var q = box.querySelector('a[href$="questions.html"]');
+    if (q && q.parentNode === box) box.insertBefore(l, q); else box.appendChild(l);
+  });
+
   // Mobile drawer
   var burger = document.querySelector('.burger');
   var drawer = document.querySelector('.drawer');

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML & CSS — CS 101</title>
+<meta name="description" content="مراجعة كاملة لمحتوى ملفات المعامل: HTML و CSS في ٣٨ صفحة، مع ٤١ سؤال تدريب بالحلول.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<style>
+.partrow{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);transition:border-color .2s,background .2s,transform .2s}
+.partrow:hover{border-color:rgba(216,168,80,.45);background:rgba(216,168,80,.05);transform:translateX(-3px)}
+.partrow b{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;background:rgba(216,168,80,.14);color:var(--gold-2)}
+.partrow span{flex:1;font-size:14.5px;color:#dfe7f1;text-align:right}
+.partrow em{font-style:normal;font-size:11.5px;color:var(--muted-2);white-space:nowrap}
+</style>
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>HTML &amp; CSS</span></div>
+  <h1>HTML &amp; CSS</h1>
+  <div class="sub">Lab 04 · Lab 05 · Forms</div>
+  <p class="dek">محتوى ملفات المعامل كامل في مراجعة واحدة: HTML من الصفر، بعدها CSS، بعدها ٤١ سؤال تدريب بالحلول، وفي الآخر أربع مشاريع كود جاهزة.</p>
+</section>
+
+<main class="wrap" style="padding:34px 0 70px">
+
+  <div class="panel rv" style="border-color:rgba(216,168,80,.35); background:linear-gradient(180deg, rgba(216,168,80,.10), rgba(216,168,80,.02)); padding:26px">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px">
+      <span class="eyebrow" style="margin:0"><i></i> ابدأ من هنا</span>
+      <span style="font-size:12.5px; color:var(--muted-2)">٣٨ صفحة · HTML · CSS · ٤١ سؤال · ٤ مشاريع</span>
+    </div>
+    <h2 style="font-size:24px; font-weight:900; margin:10px 0 8px">المراجعة الكاملة</h2>
+    <p style="color:var(--muted); font-size:14.5px; max-width:700px; margin-bottom:20px">
+      مبنيّة على ملفات المعامل (Lab 04-1، Lab 04-2، Lab 05-1 — Markup + Styles، وForms and Input)،
+      وكل مثال كود فيها متفحّص ومجرَّب. الترتيب: HTML كامل، بعدين CSS، بعدين الأسئلة، بعدين المشاريع.
+    </p>
+    <div class="hero-actions" style="margin-top:0">
+      <a class="btn btn-primary" href="viewer.html?doc=html-css&amp;back=html-css.html">اقرا المراجعة هنا</a>
+      <a class="btn btn-ghost" href="files/html-css-review.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div style="margin-top:24px; display:grid; gap:10px">
+      <div style="font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--muted-2); font-weight:700">أجزاء المراجعة</div>
+      <a class="partrow" href="viewer.html?doc=html-css&amp;back=html-css.html&amp;page=4"><b>١</b><span>HTML كامل — من العنصر الأول لحد الجداول والنماذج</span><em>ص ٤–٢٤</em></a>
+      <a class="partrow" href="viewer.html?doc=html-css&amp;back=html-css.html&amp;page=25"><b>٢</b><span>CSS — الأنماط والألوان والحدود والقوائم</span><em>ص ٢٥–٢٨</em></a>
+      <a class="partrow" href="viewer.html?doc=html-css&amp;back=html-css.html&amp;page=29"><b>٣</b><span>٤١ سؤال تدريب شبه الكويز — بالسؤال والجواب</span><em>ص ٢٩–٣٣</em></a>
+      <a class="partrow" href="viewer.html?doc=html-css&amp;back=html-css.html&amp;page=34"><b>٤</b><span>أربع مشاريع كود جاهزة — تطبيق على كل اللي فات</span><em>ص ٣٤–٣٨</em></a>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:26px">
+    <b>قبل الامتحان:</b> آخر الملف فيه ملاحق مهمة — جدول بكل الوسوم القديمة وبديلها الحديث، وقائمة بالأخطاء المطبعية الموجودة في شرائح الدكتور نفسها. لو شفتها في الشريحة اكتب الكود الصحيح مش زي ما هي.
+  </div>
+
+  <div class="sec-head" style="margin-top:48px">
+    <div>
+      <h2>تدريب إضافي</h2>
+      <p>ملخص المادة كامل، بنك أسئلة، امتحان تدريبي، وتدريب SQL — كلهم في صفحة الأسئلة.</p>
+    </div>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-ghost" href="questions.html">روح لصفحة الأسئلة</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
