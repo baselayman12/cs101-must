@@ -805,3 +805,12 @@ html[data-theme="light"] .prose p b { color: #1d1a15; }
   html:not([data-theme="dark"]) .prose li b,
   html:not([data-theme="dark"]) .prose p b { color: #1d1a15; }
 }
+
+html[data-theme="light"] .prose h3,
+html[data-theme="light"] .prose h4 { color: #1d1a15; }
+html[data-theme="light"] table.tbl th { color: #2f2a20; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .prose h3,
+  html:not([data-theme="dark"]) .prose h4 { color: #1d1a15; }
+  html:not([data-theme="dark"]) table.tbl th { color: #2f2a20; }
+}
