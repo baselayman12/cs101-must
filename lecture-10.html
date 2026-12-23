@@ -6,7 +6,7 @@
 <title>Database Systems and SQL — CS 101</title>
 <meta name="description" content="تعريفات قواعد البيانات ووظايف الـ DBMS، النموذج العلاقي والمفاتيح، وأوامر SQL من CREATE لحد SELECT.">
 <meta name="theme-color" content="#070a10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -81,12 +81,22 @@
 <li><b>نسخ احتياطي واسترجاع</b>.</li>
 </ol>
 
-<h2 id="s5">أطراف قاعدة البيانات</h2>
+<h2 id="s5">مجالات دراسة قواعد البيانات</h2>
+<ul>
+<li><b>DBMS software</b> — سوفتوير إدارة قواعد البيانات.</li>
+<li><b>Database Design</b> — تصميم قواعد البيانات.</li>
+<li><b>Query Languages</b> — لغات الاستعلام.</li>
+<li><b>Application Programming</b> — برمجة التطبيقات.</li>
+<li><b>Database Administration</b> — إدارة قواعد البيانات.</li>
+<li><b>Data Warehousing &amp; Data Mining</b> — مستودعات البيانات وتعدينها.</li>
+</ul>
+
+<h2 id="s6">أطراف قاعدة البيانات</h2>
 <p><b>DBA</b> (تفويض الوصول والمراقبة وضبط الأداء)، <b>Designers</b> (تحديد المتطلبات واختيار الهياكل)، <b>Users</b> (casual و parametric و sophisticated و stand-alone)، <b>System analysts</b> و<b>Application programmers</b>، <b>DBMS designers</b>، <b>Tool developers</b>، <b>Operators</b>.</p>
 <p>وواجهات الـ DBMS: menu-based، forms-based، GUI، natural language، specialized، واجهة للـ DBA، ولغة استعلام <b>(Query Language)</b>.</p>
 <p>والتصنيف بيتم حسب: <b>Data Model</b> (relational, network, hierarchical, object-oriented)، عدد المستخدمين، عدد المواقع (centralized / distributed)، والتكلفة.</p>
 
-<h2 id="s6">النموذج العلاقي (Relational Model)</h2>
+<h2 id="s7">النموذج العلاقي (Relational Model)</h2>
 <p>قدّمه <b>Ted Codd</b> سنة 1970 وهو باحث في IBM، ومعظم مفاهيم ومنتجات قواعد البيانات مبنية عليه.</p>
 <table class="tbl">
 <tr><th>مصطلح غير رسمي</th><th>المصطلح الرسمي</th></tr>
@@ -107,7 +117,7 @@
 </ul>
 <p><b>Schema</b> = اسم العلاقة ومجموعة الأعمدة (intension)، و<b>Instance</b> = القيم الحالية (extension). والـ <b>Domain</b> هو مجموعة القيم المسموح بها لعمود أو أكتر، وممكن يكون بسيط زي CITY أو مركّب زي DATE = (DAY, MONTH, YEAR).</p>
 
-<h2 id="s7">المفاتيح (Keys)</h2>
+<h2 id="s8">المفاتيح (Keys)</h2>
 <table class="tbl">
 <tr><th>المفهوم</th><th>تعريفه</th></tr>
 <tr><td>Superkey</td><td>مجموعة أعمدة بتميّز كل صف بشكل فريد (مفيش صفين بنفس القيم)</td></tr>
@@ -124,7 +134,7 @@
 <li><b>Semantic integrity</b> — قواعد على منطق البيانات: مرتب الموظف ميزيدش عن مديره، المقاعد المتاحة لازم تكون أكبر من صفر، تاريخ الميلاد قبل النهارده.</li>
 </ul>
 
-<h2 id="s8">SQL: تعريف البيانات (DDL)</h2>
+<h2 id="s9">SQL: تعريف البيانات (DDL)</h2>
 <p>أوامر DDL الرئيسية: <code>CREATE SCHEMA</code> (جزء من القاعدة يملكه مستخدم)، <code>CREATE TABLE</code> (جدول وأعمدته)، <code>CREATE VIEW</code> (جدول منطقي من جدول أو أكتر). وكل CREATE له <code>DROP</code> مكافئ.</p>
 <h3>خطوات إنشاء الجدول</h3>
 <ol>
@@ -144,7 +154,7 @@
 );</code></pre>
 <p>والتعديل والإزالة: <code>ALTER TABLE Customer ADD (Sex VARCHAR2(2))</code> و <code>DROP TABLE Customer</code>.</p>
 
-<h2 id="s9">Referential Integrity عند الحذف والتعديل</h2>
+<h2 id="s10">Referential Integrity عند الحذف والتعديل</h2>
 <table class="tbl">
 <tr><th>الخيار</th><th>النتيجة</th></tr>
 <tr><td>Restrict</td><td>يمنع الحذف/التعديل لو فيه سجلات مرتبطة</td></tr>
@@ -154,7 +164,7 @@
 </table>
 <div class="note">الافتراضي في الحذف هو <b>RESTRICT</b>، وفي التعديل هو <b>CASCADE</b>.</div>
 
-<h2 id="s10">SQL: تعديل البيانات (DML)</h2>
+<h2 id="s11">SQL: تعديل البيانات (DML)</h2>
 <pre><code>INSERT INTO Customer VALUES (017, 'XYZ Furniture', '55 Orman Str', 'Giza', 'Giza', 12613);
 
 INSERT INTO Product (P_ID, Description, Finish, Price, PL_id)
@@ -167,7 +177,7 @@ DELETE FROM Customer;
 
 UPDATE Product SET Price = 775 WHERE P_ID = 7;</code></pre>
 
-<h2 id="s11">جملة SELECT</h2>
+<h2 id="s12">جملة SELECT</h2>
 <table class="tbl">
 <tr><th>الجزء</th><th>وظيفته</th></tr>
 <tr><td>SELECT</td><td>الأعمدة والتعبيرات اللي هترجع</td></tr>
@@ -225,12 +235,12 @@ SELECT COUNT(*) FROM Order_line WHERE O_id = 1004;</code></pre>
 <a href="#s2">التعريفات الأساسية</a>
 <a href="#s3">وظايف الـ DBMS</a>
 <a href="#s4">مزايا استخدام الـ DBMS</a>
-<a href="#s5">أطراف قاعدة البيانات</a>
-<a href="#s6">النموذج العلاقي (Relational Model)</a>
-<a href="#s7">المفاتيح (Keys)</a>
-<a href="#s8">SQL: تعريف البيانات (DDL)</a>
-<a href="#s9">Referential Integrity عند الحذف والتعديل</a>
-<a href="#s10">SQL: تعديل البيانات (DML)</a>
+<a href="#s5">مجالات دراسة قواعد البيانات</a>
+<a href="#s6">أطراف قاعدة البيانات</a>
+<a href="#s7">النموذج العلاقي (Relational Model)</a>
+<a href="#s8">المفاتيح (Keys)</a>
+<a href="#s9">SQL: تعريف البيانات (DDL)</a>
+<a href="#s10">Referential Integrity عند الحذف والتعديل</a>
       </div>
     </div>
 
@@ -254,6 +264,7 @@ SELECT COUNT(*) FROM Order_line WHERE O_id = 1004;</code></pre>
 <footer>
   <div class="wrap foot">
     <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <p class="credit" style="margin:6px 0 0; font-size:12.5px; color:var(--muted-2); letter-spacing:.4px">Made By Basel Ayman · IT STUDY</p>
     <div class="links">
       <a href="lectures.html">المحاضرات</a>
       <a href="sql.html">SQL</a>
