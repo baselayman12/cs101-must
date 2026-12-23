@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحاضرات — CS 101</title>
+<meta name="description" content="١٣ محاضرة CS 101 بشرح مفصّل وسلايدات الدكتور، كل محاضرة في صفحة لوحدها.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html" aria-current="page">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html" aria-current="page">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>المحاضرات</span></div>
+  <h1>محاضرات المادة</h1>
+  <p class="dek">كل محاضرة صفحة لوحدها: شرح مفصّل مرتب بنفس ترتيب سلايدات الدكتور، والسلايدات نفسها تتقرأ جوّه الصفحة. المحاضرة ٨ = معامل SQL.</p>
+</section>
+
+<main class="wrap layout" style="grid-template-columns:1fr">
+  <div>
+    <div class="lec-grid">
+      <a class="lec-card rv" href="lecture-01.html">
+        <span class="lec-num">01</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>مقدمة في نظام الحاسب</h3>
+          <p>يعني إيه حاسب، إزاي اتطوّر عبر خمسة أجيال، وإيه المكوّنات اللي جوّاه من المعالج للذاكرة للسوفتوير.</p>
+          <div class="chips"><span class="chip">Computer</span><span class="chip">Generations</span><span class="chip">CPU</span><span class="chip">Memory</span><span class="chip">Software</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>55 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-02.html">
+        <span class="lec-num">02</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>أجيال الحاسب وتطبيقاته</h3>
+          <p>الأجيال الخمسة بتفصيل، تطبيقات الحاسوب في كل مجال، الفرق بينه وبين عقل الإنسان، وتصنيف الأجهزة والذاكرات.</p>
+          <div class="chips"><span class="chip">Generations</span><span class="chip">Applications</span><span class="chip">Classification</span><span class="chip">RAM</span><span class="chip">ROM</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>23 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-03.html">
+        <span class="lec-num">03</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>أنظمة الأعداد وتمثيلها</h3>
+          <p>Binary و Hex و Octal، كل التحويلات بينهم، والأعداد السالبة بـ Signed Magnitude و One's و Two's Complement.</p>
+          <div class="chips"><span class="chip">Binary</span><span class="chip">Hexadecimal</span><span class="chip">Conversions</span><span class="chip">Two's Complement</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>40 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-03b.html">
+        <span class="lec-num">03B</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>أنظمة الأعداد — الجزء الثاني</h3>
+          <p>الفصل الثالث من مرجع Sinha: الأنظمة الموضعية وغير الموضعية، وقواعد التحويل العامة، والكسور الثنائية.</p>
+          <div class="chips"><span class="chip">Positional</span><span class="chip">Conversions</span><span class="chip">Fractions</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>40 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-04.html">
+        <span class="lec-num">04</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>العمليات على البيانات والعمليات المنطقية</h3>
+          <p>ليه الحاسب ثنائي، والعمليات NOT و AND و OR و XOR، والأقنعة (Masks)، وعمليات الإزاحة Shift.</p>
+          <div class="chips"><span class="chip">Binary</span><span class="chip">Logic Gates</span><span class="chip">Masks</span><span class="chip">Shifts</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>36 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-05.html">
+        <span class="lec-num">05</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>تنظيم الحاسب</h3>
+          <p>CPU والمسجّلات، الذاكرة وعنونتها، النواقل (Buses)، دورة تنفيذ البرنامج، وطرق نقل البيانات من وإلى الأجهزة.</p>
+          <div class="chips"><span class="chip">CPU</span><span class="chip">Memory</span><span class="chip">Buses</span><span class="chip">DMA</span><span class="chip">CISC/RISC</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>31 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-06.html">
+        <span class="lec-num">06</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>برمجيات الحاسب</h3>
+          <p>أنواع السوفتوير، الفرق بين النظامي والتطبيقي، وأدوار الـ OS والـ Compiler والـ Loader والـ Linker والـ Interpreter.</p>
+          <div class="chips"><span class="chip">System Software</span><span class="chip">Application</span><span class="chip">Compiler</span><span class="chip">Open Source</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>31 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-07.html">
+        <span class="lec-num">07</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>مقدمة في البرمجة وجمل التحكّم</h3>
+          <p>البرمجة ومراحل الترجمة، دورة حياة تطوير الأنظمة SDLC، وجمل التحكّم: if و switch والحلقات في Python و Java.</p>
+          <div class="chips"><span class="chip">Programming</span><span class="chip">SDLC</span><span class="chip">Control Flow</span><span class="chip">Java</span><span class="chip">Python</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>109 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>21 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-09.html">
+        <span class="lec-num">09</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>الكلاسات والكائنات والبرمجة الكائنية</h3>
+          <p>مبادئ OOP الأربعة، والفرق بين Property و Method، والأحداث (Events)، و ByVal مقابل ByRef.</p>
+          <div class="chips"><span class="chip">OOP</span><span class="chip">Encapsulation</span><span class="chip">Inheritance</span><span class="chip">Polymorphism</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>26 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-10.html">
+        <span class="lec-num">10</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>أنظمة قواعد البيانات و SQL</h3>
+          <p>تعريفات قواعد البيانات ووظايف الـ DBMS، النموذج العلاقي والمفاتيح، وأوامر SQL من CREATE لحد SELECT.</p>
+          <div class="chips"><span class="chip">DBMS</span><span class="chip">Relational Model</span><span class="chip">Keys</span><span class="chip">SQL</span><span class="chip">DDL/DML</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>68 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>13 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-11.html">
+        <span class="lec-num">11</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>تقنيات الإنترنت وخدماته</h3>
+          <p>من ARPANET للإنترنت، عناوين IP و DNS، الشبكات وبروتوكولاتها، والويب والوسائط والتجارة الإلكترونية.</p>
+          <div class="chips"><span class="chip">Internet</span><span class="chip">DNS</span><span class="chip">Networks</span><span class="chip">WWW</span><span class="chip">E-commerce</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>57 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-12.html">
+        <span class="lec-num">12</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>مفاهيم الشبكات وأمن المعلومات</h3>
+          <p>أنواع الشبكات ووسائط النقل، أمن الشبكات اللاسلكية، الفيروسات والهاكرز والهندسة الاجتماعية، وطرق حماية بياناتك.</p>
+          <div class="chips"><span class="chip">Networks</span><span class="chip">Wi-Fi Security</span><span class="chip">Viruses</span><span class="chip">Firewalls</span><span class="chip">Backups</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>53 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="lecture-13.html">
+        <span class="lec-num">13</span>
+        <div class="lec-body">
+          <div class="en">محاضرة</div>
+          <h3>أنظمة التشغيل وويندوز</h3>
+          <p>وظايف نظام التشغيل وأنواعه، الذاكرة الافتراضية والإقلاع، ومكوّنات واجهة ويندوز من الشريط لصندوق الحوار.</p>
+          <div class="chips"><span class="chip">OS Types</span><span class="chip">Virtual Memory</span><span class="chip">Booting</span><span class="chip">GUI</span><span class="chip">Windows</span></div>
+          <div class="lec-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>73 سلايد</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>14 دقيقة قراية</span>
+          </div>
+        </div>
+      </a>
+      <a class="lec-card rv" href="sql.html">
+        <span class="lec-num">08</span>
+        <div class="lec-body">
+          <div class="en">معامل</div>
+          <h3>SQL — المحاضرة الثامنة</h3>
+          <p>المحاضرة ٨ في المنهج بتتدرّس معامل، وفيها كل أوامر SQL اللي محتاجها للفاينل.</p>
+          <div class="chips"><span class="chip">SELECT</span><span class="chip">WHERE</span><span class="chip">GROUP BY</span></div>
+          <div class="lec-meta"><span>٣ معامل</span><span>111 سلايد</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

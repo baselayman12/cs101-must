@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restricting and Sorting Data — CS 101</title>
+<meta name="description" content="شرط WHERE، معاملات المقارنة، BETWEEN و IN و LIKE و IS NULL، ترتيب ORDER BY، ومتغيّرات الاستبدال.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="sql.html">معامل SQL</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>02</span></div>
+  <h1>تقييد وترتيب البيانات</h1>
+  <div class="sub">Restricting and Sorting Data</div>
+  <p class="dek">المعمل التاني هو اللي بيحوّل SELECT من «هات كل حاجة» لـ «هات اللي أنا عايزه بالترتيب اللي أنا عايزه»: الفلترة بالـ WHERE والترتيب بالـ ORDER BY.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">تقييد الصفوف بـ WHERE</h2>
+<pre><code>SELECT * | {[DISTINCT] column | expression [alias], ...}
+FROM   table
+[WHERE condition(s)];</code></pre>
+<p>الـ WHERE بييجي بعد الـ FROM مباشرة.</p>
+<pre><code>SELECT employee_id, last_name, job_id, department_id
+FROM   employees
+WHERE  department_id = 90;</code></pre>
+<div class="note">النصوص والتواريخ بين <b>علامات تنصيص فردية</b>. النصوص <b>حساسة لحالة الحروف</b>، والتواريخ حساسة للتنسيق، والتنسيق الافتراضي <b>DD-MON-RR</b> زي <code>'17-FEB-96'</code>.</div>
+
+<h2 id="s2">معاملات المقارنة</h2>
+<table class="tbl">
+<tr><th>المعامل</th><th>معناه</th></tr>
+<tr><td><code>=</code></td><td>يساوي</td></tr>
+<tr><td><code>&gt;</code> / <code>&lt;</code></td><td>أكبر من / أصغر من</td></tr>
+<tr><td><code>&gt;=</code> / <code>&lt;=</code></td><td>أكبر أو يساوي / أصغر أو يساوي</td></tr>
+<tr><td><code>&lt;&gt;</code></td><td>لا يساوي (Oracle بتقبل <code>!=</code> كمان، لكن <code>&lt;&gt;</code> هو القياسي)</td></tr>
+<tr><td><code>BETWEEN ... AND ...</code></td><td>بين قيمتين <b>شاملة الطرفين</b></td></tr>
+<tr><td><code>IN (set)</code></td><td>يطابق أي قيمة من قائمة</td></tr>
+<tr><td><code>LIKE</code></td><td>مطابقة نمط</td></tr>
+<tr><td><code>IS NULL</code></td><td>القيمة فاضية</td></tr>
+</table>
+<pre><code>SELECT last_name, salary FROM employees WHERE salary &lt;= 3000;
+
+SELECT last_name, salary FROM employees
+WHERE  salary BETWEEN 2500 AND 3500;      -- الحد الأدنى والأعلى
+
+SELECT employee_id, last_name FROM employees
+WHERE  manager_id IN (100, 101, 201);
+
+SELECT first_name FROM employees WHERE first_name LIKE 'S%';</code></pre>
+
+<h2 id="s3">المطابقة بـ LIKE</h2>
+<ul>
+<li><code>%</code> — صفر أو أكثر من الحروف.</li>
+<li><code>_</code> — حرف واحد بالظبط.</li>
+<li>ممكن تدمج الاتنين مع حروف عادية: <code>LIKE '_o%'</code> يعني الحرف التاني o.</li>
+<li>ولو عايز تبحث عن <code>%</code> أو <code>_</code> نفسهم كرموز، بتستخدم <b>ESCAPE</b>.</li>
+</ul>
+
+<h2 id="s4">الـ NULL</h2>
+<pre><code>SELECT last_name, manager_id
+FROM   employees
+WHERE  manager_id IS NULL;</code></pre>
+<p>مينفعش تكتب <code>= NULL</code> — لازم <code>IS NULL</code> أو <code>IS NOT NULL</code>.</p>
+
+<h2 id="s5">المعاملات المنطقية</h2>
+<table class="tbl">
+<tr><th>المعامل</th><th>بيرجّع TRUE لو</th></tr>
+<tr><td>AND</td><td>الشرطين الاتنين صح</td></tr>
+<tr><td>OR</td><td>أي شرط منهم صح</td></tr>
+<tr><td>NOT</td><td>الشرط غلط</td></tr>
+</table>
+<pre><code>SELECT employee_id, last_name, job_id, salary
+FROM   employees
+WHERE  salary &gt;= 10000 AND job_id LIKE '%MAN%';
+
+SELECT last_name, job_id
+FROM   employees
+WHERE  job_id NOT IN ('IT_PROG', 'ST_CLERK', 'SA_REP');</code></pre>
+
+<h2 id="s6">أولوية المعاملات</h2>
+<table class="tbl">
+<tr><th>الترتيب</th><th>المعامل</th></tr>
+<tr><td>1</td><td>العمليات الحسابية</td></tr>
+<tr><td>2</td><td>الدمج <code>||</code></td></tr>
+<tr><td>3</td><td>المقارنة</td></tr>
+<tr><td>4</td><td><code>IS [NOT] NULL</code> و <code>LIKE</code> و <code>[NOT] IN</code></td></tr>
+<tr><td>5</td><td><code>[NOT] BETWEEN</code></td></tr>
+<tr><td>6</td><td>لا يساوي</td></tr>
+<tr><td>7</td><td><code>NOT</code></td></tr>
+<tr><td>8</td><td><code>AND</code></td></tr>
+<tr><td>9</td><td><code>OR</code></td></tr>
+</table>
+<div class="note"><b>مهم:</b> الـ <b>AND</b> أقوى من <b>OR</b>. عشان كده لازم تحط الأقواس لو عايز ترتيب مختلف:</div>
+<pre><code>-- من غير أقواس: OR بيتقيّم لوحده بعد AND
+WHERE job_id = 'SA_REP' OR job_id = 'AD_PRES' AND salary &gt; 15000
+
+-- بالقوس: التجميع اللي انت عايزه
+WHERE (job_id = 'SA_REP' OR job_id = 'AD_PRES') AND salary &gt; 15000</code></pre>
+
+<h2 id="s7">الترتيب بـ ORDER BY</h2>
+<p>بييجي <b>آخر</b> حاجة في الأمر. <b>ASC</b> تصاعدي وهو الافتراضي، و<b>DESC</b> تنازلي.</p>
+<pre><code>SELECT last_name, job_id, department_id, hire_date
+FROM   employees
+ORDER  BY hire_date;                 -- تصاعدي
+
+SELECT last_name, hire_date
+FROM   employees
+ORDER  BY hire_date DESC;            -- تنازلي
+
+SELECT last_name, salary * 12 annsal
+FROM   employees
+ORDER  BY annsal;                    -- الترتيب بالـ alias
+
+SELECT last_name, department_id, hire_date
+FROM   employees
+ORDER  BY 3;                         -- الترتيب برقم العمود
+
+SELECT last_name, department_id, salary
+FROM   employees
+ORDER  BY department_id, salary DESC; -- ترتيب بأكتر من عمود</code></pre>
+
+<h2 id="s8">متغيّرات الاستبدال</h2>
+<p>بتحفظ قيمة مؤقتًا عشان تغيّر شرط الاستعلام وقت التشغيل:</p>
+<ul>
+<li><code>&amp;variable</code> — بيسألك عن القيمة كل مرة.</li>
+<li><code>&amp;&amp;variable</code> — بياخد القيمة مرة واحدة ويعيد استخدامها بدون سؤال.</li>
+</ul>
+<pre><code>SELECT employee_id, last_name, salary
+FROM   employees
+WHERE  employee_id = &amp;employee_num;
+
+SELECT last_name, department_id, salary * 12
+FROM   employees
+WHERE  job_id = '&amp;job_title';      -- النص بين علامات تنصيص
+
+SELECT employee_id, last_name, job_id, &amp;&amp;column_name
+FROM   employees
+ORDER  BY &amp;column_name;</code></pre>
+<p>وممكن تستخدمها في شرط WHERE، أو ORDER BY، أو تعبير عمود، أو اسم جدول، أو الأمر كله.</p>
+<h3>DEFINE و VERIFY</h3>
+<pre><code>DEFINE employee_num = 200
+SELECT employee_id, last_name FROM employees WHERE employee_id = &amp;employee_num;
+UNDEFINE employee_num
+
+SET VERIFY ON</code></pre>
+<p><b>DEFINE</b> بتعمل متغيّر وتديه قيمة، <b>UNDEFINE</b> بتحذفه، و<b>VERIFY</b> بتشغّل/توقف عرض قيمة المتغيّر قبل وبعد الاستبدال.</p>
+
+<h2 id="s9">الشكل النهائي</h2>
+<pre><code>SELECT * | {[DISTINCT] column | expression [alias], ...}
+FROM   table
+[WHERE condition(s)]
+[ORDER BY {column, expr, alias} [ASC|DESC]];</code></pre>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>WHERE</code></td><td>شرط اختيار الصفوف</td></tr>
+<tr><td><code>BETWEEN</code></td><td>بين قيمتين</td></tr>
+<tr><td><code>IN</code></td><td>ضمن قائمة</td></tr>
+<tr><td><code>LIKE</code></td><td>مطابقة نمط</td></tr>
+<tr><td><code>Wildcard</code></td><td>رمز بديل</td></tr>
+<tr><td><code>ORDER BY</code></td><td>ترتيب النتيجة</td></tr>
+<tr><td><code>Substitution variable</code></td><td>متغيّر استبدال</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>44</b></div>
+      <div class="row"><span>حجم الملف</span><b>719 KB</b></div>
+      <div class="row"><span>النوع</span><b>معمل</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lab-01-2-restricting-sorting.pdf&title=Restricting%20and%20Sorting%20Data">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lab-01-2-restricting-sorting.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">تقييد الصفوف بـ WHERE</a>
+<a href="#s2">معاملات المقارنة</a>
+<a href="#s3">المطابقة بـ LIKE</a>
+<a href="#s4">الـ NULL</a>
+<a href="#s5">المعاملات المنطقية</a>
+<a href="#s6">أولوية المعاملات</a>
+<a href="#s7">الترتيب بـ ORDER BY</a>
+<a href="#s8">متغيّرات الاستبدال</a>
+<a href="#s9">الشكل النهائي</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>AND أقوى من OR — الأقواس بتغيّر النتيجة.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>لازم IS NULL مش = NULL.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>BETWEEN شاملة الطرفين.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>% = صفر أو أكثر، _ = حرف واحد.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>& يسأل كل مرة، && بيسأل مرة واحدة. و ORDER BY بييجي آخر الأمر.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lab-01-1.html"><div class="k">السابق</div><div class="t">01. Retrieving Data Using the SQL SELECT Statement</div></a><a class="next" href="lab-03-1.html"><div class="k">التالي</div><div class="t">03. Reporting Aggregated Data Using Group Functions</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

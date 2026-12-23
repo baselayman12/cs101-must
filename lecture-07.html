@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Programming and Control Statements — CS 101</title>
+<meta name="description" content="البرمجة ومراحل الترجمة، دورة حياة تطوير الأنظمة SDLC، وجمل التحكّم: if و switch والحلقات في Python و Java.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="lectures.html">المحاضرات</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>07</span></div>
+  <h1>مقدمة في البرمجة وجمل التحكّم</h1>
+  <div class="sub">Intro to Programming &amp; Control Statements</div>
+  <p class="dek">أكبر محاضرة في المنهج (109 سلايد) وبتغطي حاجتين: علم لغات البرمجة ومراحل الترجمة و SDLC، وجمل التحكّم والاختيار والحلقات بالتطبيق على Java و Python.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">ليه بندرس لغات البرمجة</h2>
+<ul>
+<li>تخلّيك مهندس سوفتوير أفضل: تفهم استخدام خصائص اللغة ومشاكل التنفيذ.</li>
+<li>خلفية أحسن لاختيار اللغة المناسبة للمشروع.</li>
+<li>تتعلّم لغات جديدة أسرع.</li>
+<li>تفهم <b>implementation issues</b>: إزاي الخاصية دي بتتنفّذ؟ وليه الجزء ده بطيء؟</li>
+<li>تقدر تصمّم لغات بنفسك.</li>
+</ul>
+<h3>ليه فيه لغات كتير؟</h3>
+<p>السبب: <b>Evolution</b> (من structured لـ OOP)، و<b>Special purposes</b> (Lisp للرموز، Snobol للنصوص، C للأنظمة، Prolog للعلاقات)، و<b>Personal preference</b>، و<b>Expressive power</b>، و<b>Ease of use</b> للتعليم، و<b>Ease of implementation</b>، و<b>Good compilers</b>، و<b>Economics/patronage</b> (زي COBOL و Ada).</p>
+
+<h2 id="s2">مجالات البرمجة (Programming Domains)</h2>
+<table class="tbl">
+<tr><th>المجال</th><th>الاستخدام</th><th>لغات</th></tr>
+<tr><td>Scientific</td><td>الجهاز كآلة حاسبة كبيرة</td><td>Fortran, Algol, APL</td></tr>
+<tr><td>Business</td><td>معالجة بيانات وإجراءات إدارية</td><td>COBOL, PL/1, RPG</td></tr>
+<tr><td>Systems</td><td>بناء أنظمة تشغيل وأدوات</td><td>C, PL/S, Bliss</td></tr>
+<tr><td>Parallel</td><td>أنظمة متوازية وموزّعة</td><td>Ada, CSP, Modula</td></tr>
+<tr><td>Artificial Intelligence</td><td>حسابات رمزية مش رقمية، القوائم كهيكل أساسي</td><td>Lisp (1959), Prolog (1970s)</td></tr>
+<tr><td>Scripting</td><td>قائمة أوامر تتنفّذ</td><td>Shell, awk, tcl, Perl</td></tr>
+<tr><td>Education</td><td>تسهيل التعليم</td><td>Pascal, BASIC, Logo</td></tr>
+</table>
+
+<h2 id="s3">نماذج البرمجة (Paradigms)</h2>
+<p>خمسة: <b>Top-down</b> (Algol 60 و Fortran)، <b>Functional</b> (Scheme, OCaml)، <b>Logic</b> (Prolog)، <b>Object Oriented</b> (Smalltalk)، <b>Aspect Oriented</b> (AspectJ).</p>
+<h3>تاريخ مختصر</h3>
+<p>Pseudocodes (1950s) → Fortran (IBM, Backus) → Lisp (McCarthy) → Algol (1958، ومنه طلع Pascal و Ada) → COBOL (Hopper) → Functional (FP, Scheme, Haskell, ML) → Logic (Prolog) → OOP (Smalltalk, C++, Python, Java) → Aspect (AspectJ).</p>
+
+<h2 id="s4">الترجمة والتجميع</h2>
+<ul>
+<li><b>Translation</b> — ترجمة «ميكانيكية» للكود من غير تحليل عميق للـ syntax والـ semantics.</li>
+<li><b>Compilation</b> — فهم وترجمة شاملة للكود.</li>
+</ul>
+<p>والـ compiler بيغيّر البرنامج من لغة للغة: C compiler بيحوّل C لـ assembly، والـ assembler بيحوّلها لـ machine language. و Java compiler بيحوّل لجزء اسمه <b>bytecode</b> والـ JVM بتفسّره وتنفّذه.</p>
+<h3>مراحل التجميع</h3>
+<ol>
+<li>Scanner</li>
+<li>Parser</li>
+<li>Semantic analysis</li>
+<li>Intermediate code generation</li>
+<li>Machine-independent code improvement (اختياري)</li>
+<li>Target code generation</li>
+<li>Machine-specific code improvement (اختياري)</li>
+</ol>
+
+<h2 id="s5">تطوير الأنظمة: SDLC مقابل Prototyping</h2>
+<table class="tbl">
+<tr><th>SDLC</th><th>Prototyping (RAD)</th></tr>
+<tr><td>عملية تطوير مفصّلة ومخطّطة، شاملة بس بتاخد وقت ودايرة تطوير طويلة</td><td>تطوير سريع، نمذجة مفاهيمية مبدئية، وتكرار التنفيذ والصيانة مع نسخ جديدة من النموذج</td></tr>
+</table>
+<h3>مراحل SDLC</h3>
+<table class="tbl">
+<tr><th>المرحلة</th><th>الهدف</th><th>المُخرَج (Deliverable)</th></tr>
+<tr><td>Project Identification &amp; Selection</td><td>فهم مبدئي + enterprise modeling</td><td>طلب المشروع</td></tr>
+<tr><td>Project Initiation &amp; Planning</td><td>تحديد الموقف والحل + conceptual data modeling</td><td>طلب التحليل</td></tr>
+<tr><td>Analysis</td><td>تحليل شامل</td><td>مواصفات وظيفية للنظام</td></tr>
+<tr><td>Logical Design</td><td>هيكل متطلبات المعلومات + logical database design</td><td>مواصفات تصميم مفصّلة</td></tr>
+<tr><td>Physical Design</td><td>مواصفات تقنية</td><td>هياكل برامج/بيانات، شراء تقنية، إعادة تنظيم</td></tr>
+<tr><td>Implementation</td><td>برمجة واختبار وتدريب وتثبيت وتوثيق</td><td>برامج تشغيلية وتوثيق ومواد تدريب</td></tr>
+<tr><td>Maintenance</td><td>متابعة وإصلاح وتحسين</td><td>مراجعات دورية</td></tr>
+</table>
+
+<h2 id="s6">جمل التحكّم (Control Statements)</h2>
+<p>مستويات التحكّم ثلاثة: داخل التعبيرات، بين وحدات البرنامج، وبين جمل البرنامج. واتثبت رياضيًا إن أي خوارزمية ممكن تتكتب باستخدام <b>اختيار ثنائي الاتجاه</b> و<b>حلقة بشرط مسبق</b> بس.</p>
+<h3>الاختيار (Selection)</h3>
+<p>نوعان: <b>Two-way</b> (if / if-else) و<b>Multiple-way</b> (switch / case).</p>
+<pre><code>if (sum == 0)
+    if (count == 0)
+        result = 0;
+    else
+        result = 1;      // else بترتبط بأقرب if</code></pre>
+<p>وعلشان تتحكّم في ارتباط الـ else، بتستخدم أقواس <code>{ }</code> (زي C و C++ و C#). و<b>switch</b> في C بتحتاج <code>break</code> لأن مفيش خروج تلقائي بعد كل حالة، بينما <b>case</b> في Ada بتخرج تلقائيًا.</p>
+<h3>التكرار (Iteration)</h3>
+<table class="tbl">
+<tr><th>النوع</th><th>الفكرة</th></tr>
+<tr><td>Counter-controlled</td><td>متغيّر عدّاد + قيمة ابتدائية ونهاية وخطوة (for)</td></tr>
+<tr><td>Logically-controlled</td><td>شرط منطقي، إما pre-test (while) أو post-test (do-while)</td></tr>
+<tr><td>User-located</td><td>المبرمج بيحدد مكان الخروج: break و continue</td></tr>
+<tr><td>Data-structure based</td><td>التكرار على عناصر هيكل بيانات (foreach)</td></tr>
+</table>
+<h3>القفز غير الشرطي</h3>
+<p><b>goto</b> — نقل التحكّم لمكان محدّد، وكان من أكتر المواضيع جدلًا في الستينات بسبب قابلية القراءة. بعض اللغات منعته زي Java و Modula-2، و C# بتسمح بيه.</p>
+<h3>Guarded Commands (Dijkstra)</h3>
+<p>فكرتها: لو ترتيب التقييم مش مهم، البرنامج ميجبرش ترتيب معيّن. الشكل: مجموعة شروط Boolean مع أوامر، وأي شرط يتحقق ممكن يتنفّذ (non-deterministic)، ولو مفيش ولا شرط تحقّق يبقى خطأ وقت التنفيذ.</p>
+
+<h2 id="s7">أساسيات Java و Python</h2>
+<ul>
+<li><b>++ و --</b> للزيادة والنقصان بواحد، و<b>+=</b> و<b>-=</b> عمليات إسناد مركّبة.</li>
+<li><b>Math class</b> فيها دوال جاهزة (abs, sqrt…) وفيه <b>overloading</b>: أكتر من method بنفس الاسم واختلاف المعاملات.</li>
+<li><b>Random class</b> لتوليد أرقام عشوائية في مدى محدّد.</li>
+<li><b>if / if-else</b>: الشرط لازم يكون <b>Boolean expression</b>، وأفضل دايمًا تكتب الأقواس.</li>
+<li><b>while</b> حلقة بشرط في الأول، ممكن تكون <b>counter-controlled</b> أو <b>task-controlled</b>.</li>
+<li><b>for</b> بتجمع التهيئة والشرط والتحديث في سطر واحد، وأفضل تحرّر متغيّر الحلقة في الهيدر.</li>
+<li><b>break</b> بيخرج من الحلقة، و<b>sentinel</b> قيمة محددة بتوقف الإدخال.</li>
+<li>قراءة الملفات النصية: الأرقام مفصولة بمسافات، وفيه <b>EOF</b> بيحدد نهاية البيانات، وأي خطأ وقت التشغيل بيرمي <b>IOException</b>.</li>
+</ul>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>Paradigm</code></td><td>نموذج برمجي</td></tr>
+<tr><td><code>Compilation stages</code></td><td>مراحل التجميع</td></tr>
+<tr><td><code>SDLC</code></td><td>دورة حياة تطوير النظام</td></tr>
+<tr><td><code>Prototyping</code></td><td>النمذجة السريعة</td></tr>
+<tr><td><code>Dangling else</code></td><td>الـ else المعلّقة</td></tr>
+<tr><td><code>Sentinel</code></td><td>قيمة إيقاف</td></tr>
+<tr><td><code>Overloading</code></td><td>تحميل زائد</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>109</b></div>
+      <div class="row"><span>حجم الملف</span><b>2.2 MB</b></div>
+      <div class="row"><span>النوع</span><b>محاضرة</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lec-07-programming.pdf&title=Intro%20to%20Programming%20and%20Control%20Statements">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lec-07-programming.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">ليه بندرس لغات البرمجة</a>
+<a href="#s2">مجالات البرمجة (Programming Domains)</a>
+<a href="#s3">نماذج البرمجة (Paradigms)</a>
+<a href="#s4">الترجمة والتجميع</a>
+<a href="#s5">تطوير الأنظمة: SDLC مقابل Prototyping</a>
+<a href="#s6">جمل التحكّم (Control Statements)</a>
+<a href="#s7">أساسيات Java و Python</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>مراحل التجميع بالترتيب: Scanner → Parser → Semantic analysis → Intermediate code → Optimization → Code generation.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>مراحل SDLC السبع بالترتيب مع مُخرَج كل مرحلة.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الـ else بترتبط بأقرب if، والأقواس بتحلّ اللبس.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>أنواع الحلقات أربعة: counter، logically-controlled، user-located، data-structure.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>Java بتحوّل لـ bytecode، والـ JVM هي اللي بتفسّرها.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lecture-06.html"><div class="k">السابق</div><div class="t">06. Computer Software</div></a><a class="next" href="lecture-09.html"><div class="k">التالي</div><div class="t">09. Classes and Objects — OOP</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

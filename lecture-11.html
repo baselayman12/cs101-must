@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Technologies — CS 101</title>
+<meta name="description" content="من ARPANET للإنترنت، عناوين IP و DNS، الشبكات وبروتوكولاتها، والويب والوسائط والتجارة الإلكترونية.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="lectures.html">المحاضرات</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>11</span></div>
+  <h1>تقنيات الإنترنت وخدماته</h1>
+  <div class="sub">Internet Technologies</div>
+  <p class="dek">المحاضرة دي بتبدأ من تاريخ الإنترنت وتنتهي بالتجارة الإلكترونية: إزاي بنتوصل، إيه الفرق بين الشبكة والويب، وإيه اللي بيمثّل الصور والصوت والفيديو على الصفحات.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">تطوّر الإنترنت</h2>
+<p>الإنترنت بدأ باسم <b>ARPANET</b> في سبتمبر 1969، وكان ليه هدفين أساسيين: إن علماء في أماكن مختلفة يشاركوا المعلومات ويشتغلوا مع بعض، وإن الشبكة تفضل شغالة حتى لو جزء منها اتدمّر أو اتعطّل في كارثة.</p>
+<table class="tbl">
+<tr><th>السنة</th><th>الحدث</th></tr>
+<tr><td>1969</td><td>ARPANET بيبدأ العمل</td></tr>
+<tr><td>1984</td><td>ARPANET عنده أكتر من 1000 جهاز متوصّل</td></tr>
+<tr><td>1986</td><td>NSFnet بيوصّل للإنترنت</td></tr>
+<tr><td>1995</td><td>NSFNet بتوقف شبكتها وتكمّل كشبكة بحث</td></tr>
+<tr><td>1996</td><td>الإنترنت بيبقى مصطلح معروف</td></tr>
+<tr><td>2000</td><td>Web 2.0 — مواقع تفاعلية زي Wiki و Facebook</td></tr>
+<tr><td>2010</td><td>أكتر من 550 مليون جهاز متوصّل</td></tr>
+</table>
+<p>و<b>ISP</b> هو شركة بتوفّر للأفراد والمؤسسات الوصول للإنترنت مجانًا أو بمقابل. معظم المستخدمين بيتوصلوا بخدمة <b>broadband</b> عالية السرعة.</p>
+<h3>IP و DNS</h3>
+<ul>
+<li><b>IP address</b> — رقم بيميّز كل جهاز متوصّل بالإنترنت بشكل فريد.</li>
+<li><b>Domain name</b> — النسخة النصية من الـ IP.</li>
+<li><b>DNS server</b> — بيترجم اسم الدومين لعنوان الـ IP المرتبط بيه.</li>
+</ul>
+<p>وفيه <b>Top-level domain names</b> زي .com و .org و .edu و .gov وامتدادات الدول.</p>
+
+<h2 id="s2">الاتصالات الحاسوبية</h2>
+<p>عملية بين جهازين أو أكتر بينقلوا فيها بيانات وتعليمات ومعلومات، وبتتكوّن من: <b>sending device</b> و<b>communications channel</b> و<b>receiving device</b>.</p>
+<p>استخداماتها: البريد الإلكتروني، الرسائل الفورية، الفاكس، <b>FTP</b>، مؤتمرات الفيديو، <b>VoIP</b>، مجموعات الأخبار، <b>RSS</b>، الويب، مجلدات الويب، <b>Wikis</b>. وفيه نقاط وصول لاسلكية <b>(wireless access points)</b> و<b>cybercafé</b>، و<b>GPS</b> اللي بيحدد موقعك من إشارات الأقمار الصناعية (مدمج في الموبايلات، أجهزة محمولة، وعربيات).</p>
+
+<h2 id="s3">الشبكات</h2>
+<p>الشبكة مجموعة أجهزة متوصّلة بأجهزة اتصال ووسائط نقل. مزاياها: تسهيل الاتصال، مشاركة الـ hardware، مشاركة الـ software، ومشاركة البيانات والمعلومات.</p>
+<table class="tbl">
+<tr><th>النوع</th><th>المدى</th></tr>
+<tr><td>LAN</td><td>منطقة جغرافية محدودة</td></tr>
+<tr><td>WLAN</td><td>LAN بدون أسلاك</td></tr>
+<tr><td>MAN</td><td>تربط LANs في منطقة حضرية</td></tr>
+<tr><td>WAN</td><td>مساحة جغرافية كبيرة</td></tr>
+</table>
+<p>والمعمارية <b>(Network Architecture)</b> نوعان: <b>Client/server</b> و<b>Peer-to-peer</b>.</p>
+<h3>معايير الاتصال</h3>
+<ul>
+<li><b>Ethernet</b> — مفيش جهاز بيتحكّم في مين يبعت امتى.</li>
+<li><b>TCP/IP</b> — بيحدد إزاي الرسائل بتتوجّه من طرف لطرف.</li>
+<li><b>Wi-Fi</b> — أي شبكة مبنية على معيار <b>802.11</b>.</li>
+<li><b>Bluetooth</b> — موجات راديو قصيرة المدى بين جهازين.</li>
+<li><b>IrDA</b> — أشعة تحت الحمراء.</li>
+<li><b>RFID</b> — إشارات راديو مع وسم (tag) على كائن أو شخص.</li>
+</ul>
+
+<h2 id="s4">أجهزة الاتصال</h2>
+<table class="tbl">
+<tr><th>الجهاز</th><th>وظيفته</th></tr>
+<tr><td>Modem</td><td>بيحوّل الإشارة بين analog و digital (dial-up)</td></tr>
+<tr><td>DSL / Cable modem</td><td>بيستقبل ويبعت على خط رقمي</td></tr>
+<tr><td>Mobile Broadband Modem</td><td>بيتصل بشبكة الموبايل لاسلكيًا</td></tr>
+<tr><td>Network card</td><td>بتخلّي الجهاز يوصل للشبكة (اللاسلكية فيها هوائي)</td></tr>
+<tr><td>Wireless Access Point</td><td>جهاز مركزي بيخلّي الأجهزة تتناقل بيانات لاسلكيًا</td></tr>
+<tr><td>Router</td><td>بيربط أكتر من جهاز أو راوتر وبيوجّه البيانات لمكانها الصح</td></tr>
+<tr><td>Switch</td><td>بيربط عدة أجهزة في الشبكة</td></tr>
+</table>
+
+<h2 id="s5">الحوسبة السحابية (Cloud Computing)</h2>
+<p>بتستخدم الإنترنت والويب لنقل أنشطة كتير من جهاز المستخدم لأجهزة تانية على الإنترنت، فبتخلّي المستخدم مش مضطر يملك أو يصون أو يخزّن البرامج والبيانات. مكوّناتها التلاتة: <b>Clients</b> و<b>Service providers</b> و<b>The Internet</b>. أمثلة: MS Azure و Amazon EC2.</p>
+
+<h2 id="s6">الشبكة العنكبوتية (WWW)</h2>
+<p>الويب مجموعة عالمية من المستندات الإلكترونية <b>(Web pages)</b>، والموقع <b>(Web site)</b> مجموعة صفحات مرتبطة، و<b>Web server</b> جهاز بيبعت الصفحات المطلوبة. و<b>Web 2.0</b> بتشير للمواقع اللي بتوفّر تفاعل مع المستخدم، و<b>Web browser</b> هو التطبيق اللي بيفتح ويعرض الصفحات (وفيه <b>tabbed browsing</b>).</p>
+<ul>
+<li>كل صفحة ليها عنوان فريد اسمه <b>URL</b>، وأول صفحة بتظهر اسمها <b>home page</b>.</li>
+<li><b>Downloading</b> = استقبال معلومات من الإنترنت.</li>
+<li><b>Search engine</b> بيساعدك تلاقي حاجات على الويب.</li>
+<li>أنواع المواقع الـ13: Portal, News, Informational, Business/Marketing, Blog, Wiki, Online Social Network, Educational, Entertainment, Advocacy, Web Application, Content Aggregator, Personal.</li>
+</ul>
+<h3>الوسائط</h3>
+<ul>
+<li><b>Graphic</b> — تمثيل رقمي لمعلومات غير نصية، وصيغها: BMP, GIF, JPEG, PNG, TIFF. والـ <b>thumbnail</b> نسخة صغيرة من صورة أكبر.</li>
+<li><b>Audio</b> — موسيقى أو كلام، وبيتسمع بمشغّل، و<b>Streaming</b> هو نقل البيانات في تدفق مستمر.</li>
+<li><b>Video</b> — صور متحركة.</li>
+</ul>
+<h3>خطوات نشر موقع</h3>
+<p><b>Plan</b> ← <b>Analyze and design</b> ← <b>Create</b> ← <b>Deploy</b> ← <b>Maintain</b>.</p>
+
+<h2 id="s7">التجارة الإلكترونية</h2>
+<p>معاملة تجارية بتحصل على شبكة إلكترونية، و<b>M-commerce</b> هي نفسها على الأجهزة المحمولة. أنواعها: <b>B2C</b> (شركة لمستهلك)، <b>B2B</b> (شركة لشركة)، <b>C2C</b> (مستهلك لمستهلك). وطرق الدفع لازم تكون سريعة وموثوقة وآمنة: شيكات، بطاقات ائتمان، نقد رقمي، عملة رقمية.</p>
+<p>و<b>Netiquette</b> = قواعد السلوك المقبول على الإنترنت.</p>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>ISP</code></td><td>مزوّد خدمة الإنترنت</td></tr>
+<tr><td><code>DNS</code></td><td>نظام أسماء الدومين</td></tr>
+<tr><td><code>LAN / WAN</code></td><td>شبكة محلية / واسعة</td></tr>
+<tr><td><code>TCP/IP</code></td><td>بروتوكول الإنترنت</td></tr>
+<tr><td><code>Cloud computing</code></td><td>الحوسبة السحابية</td></tr>
+<tr><td><code>URL</code></td><td>عنوان الصفحة</td></tr>
+<tr><td><code>Streaming</code></td><td>بث متدفّق</td></tr>
+<tr><td><code>B2B / B2C / C2C</code></td><td>أنواع التجارة الإلكترونية</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>57</b></div>
+      <div class="row"><span>حجم الملف</span><b>4.1 MB</b></div>
+      <div class="row"><span>النوع</span><b>محاضرة</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lec-11-internet.pdf&title=Internet%20Technologies">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lec-11-internet.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">تطوّر الإنترنت</a>
+<a href="#s2">الاتصالات الحاسوبية</a>
+<a href="#s3">الشبكات</a>
+<a href="#s4">أجهزة الاتصال</a>
+<a href="#s5">الحوسبة السحابية (Cloud Computing)</a>
+<a href="#s6">الشبكة العنكبوتية (WWW)</a>
+<a href="#s7">التجارة الإلكترونية</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>ARPANET 1969 بهدفين: مشاركة المعلومات + العمل حتى لو جزء من الشبكة اتدمّر.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>IP = رقم، Domain = اسم نصي، DNS = المترجم بينهم.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>802.11 = Wi-Fi، و Ethernet و TCP/IP معايير مختلفة لكل وظيفة.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>أنواع المواقع والتجارة الإلكترونية (B2B/B2C/C2C) أسئلة تصنيف مباشرة.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>خطوات نشر الموقع: Plan → Analyze/Design → Create → Deploy → Maintain.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lecture-10.html"><div class="k">السابق</div><div class="t">10. Database Systems and SQL</div></a><a class="next" href="lecture-12.html"><div class="k">التالي</div><div class="t">12. Networking Concepts and Security</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

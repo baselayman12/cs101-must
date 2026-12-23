@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Systems — Part 2 — CS 101</title>
+<meta name="description" content="الفصل الثالث من مرجع Sinha: الأنظمة الموضعية وغير الموضعية، وقواعد التحويل العامة، والكسور الثنائية.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="lectures.html">المحاضرات</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>03B</span></div>
+  <h1>أنظمة الأعداد — الجزء الثاني</h1>
+  <div class="sub">Number Systems — Part 2</div>
+  <p class="dek">الجزء ده بيكمّل محاضرة ٣ بمنظور تاني: تعريف النظام الموضعي، وطريقة تحويل عامة بين أي أساسين، والكسور في النظام الثنائي.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">نوعان من أنظمة الأعداد</h2>
+<h3>Non-positional</h3>
+<p>بيستخدم رموز زي I لـ 1 و II لـ 2 و III لـ 3، وكل رمز قيمته ثابتة مهما كان موضعه، وبتتجمّع القيم عشان تطلع الرقم. المشكلة إنه صعب جدًا في العمليات الحسابية.</p>
+<h3>Positional</h3>
+<p>بيستخدم عدد قليل من الرموز <b>(digits)</b>، لكن قيمة كل رمز بتتغيّر حسب موضعه. وقيمة الرقم بتتحدد بثلاث حاجات:</p>
+<ol>
+<li>الرقم نفسه.</li>
+<li>موضع الرقم في العدد.</li>
+<li>أساس النظام <b>(base)</b> = عدد الرموز المتاحة.</li>
+</ol>
+<div class="note"><b>قاعدة مهمة:</b> أكبر قيمة لرقم واحد = الأساس − 1. يعني في الثنائي أكبر رقم 1، وفي العشري 9، وفي الست عشري F.</div>
+
+<h2 id="s2">الأنظمة الأربعة بالتفصيل</h2>
+<table class="tbl">
+<tr><th>النظام</th><th>الأساس</th><th>أكبر رقم</th><th>مثال</th></tr>
+<tr><td>Decimal</td><td>10</td><td>9</td><td>2586 = (2×10³)+(5×10²)+(8×10¹)+(6×10⁰)</td></tr>
+<tr><td>Binary</td><td>2</td><td>1</td><td>10101 = (1×2⁴)+(0×2³)+(1×2²)+(0×2¹)+(1×2⁰) = 21</td></tr>
+<tr><td>Octal</td><td>8</td><td>7</td><td>2057 = (2×8³)+(0×8²)+(5×8¹)+(7×8⁰) = 1071</td></tr>
+<tr><td>Hexadecimal</td><td>16</td><td>15 (F)</td><td>1AF = (1×16²)+(10×16¹)+(15×16⁰) = 431</td></tr>
+</table>
+<p>والحروف A و B و C و D و E و F بتساوي 10 و 11 و 12 و 13 و 14 و 15.</p>
+
+<h2 id="s3">قواعد التحويل</h2>
+<h3>من أي أساس للعشري</h3>
+<p>حدّد قيمة كل خانة (positional value)، اضربها في الرقم اللي فيها، واجمع النواتج:</p>
+<pre><code>4706₈ = 4×8³ + 7×8² + 0×8¹ + 6×8⁰
+       = 4×512 + 7×64 + 0 + 6
+       = 2048 + 448 + 6 = 2502₁₀</code></pre>
+<h3>من العشري لأي أساس (Division-Remainder)</h3>
+<ol>
+<li>اقسم الرقم على الأساس الجديد.</li>
+<li>سجّل الباقي كأقل رقم أهمية <b>(LSD)</b>.</li>
+<li>اقسم الناتج على الأساس تاني.</li>
+<li>سجّل الباقي كالرقم اللي بعده على الشمال.</li>
+<li>كرّر لحد ما الناتج يبقى صفر، وآخر باقي هو أعلى رقم أهمية <b>(MSD)</b>.</li>
+</ol>
+<pre><code>952 ÷ 8 = 119 R 0
+119 ÷ 8 =  14 R 7
+ 14 ÷ 8 =   1 R 6
+  1 ÷ 8 =   0 R 1     →  952₁₀ = 1670₈</code></pre>
+<h3>من أساس لأساس مختلف</h3>
+<p>على خطوتين: حوّل للعشري، وبعدين من العشري للأساس المطلوب.</p>
+<pre><code>545₆ = 5×36 + 4×6 + 5 = 209₁₀
+209₁₀ ÷ 4 = 52 R 1 → 13 R 0 → 3 R 1 → 0 R 3   →  3101₄</code></pre>
+<h3>الطرق المختصرة</h3>
+<ul>
+<li><b>Binary → Octal:</b> قسّم البتات مجموعات من 3 بدءًا من اليمين، وكل مجموعة = رقم octal.</li>
+<li><b>Binary → Hexadecimal:</b> قسّم مجموعات من 4 بدءًا من اليمين، وكل مجموعة = رقم hex.</li>
+<li>والعكس: كل رقم octal لـ 3 بت، وكل رقم hex لـ 4 بت.</li>
+</ul>
+
+<h2 id="s4">الكسور في النظام الثنائي</h2>
+<p>بعد العلامة العشرية القوى بتبقى سالبة: <code>0.101B = 1×2⁻¹ + 0×2⁻² + 1×2⁻³ = 0.5 + 0 + 0.125 = 0.625</code>. وللتحويل من كسر عشري لثنائي بتضرب في 2 وتاخد الجزء الصحيح وتكرّر على الكسر.</p>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>Non-positional</code></td><td>نظام غير موضعي</td></tr>
+<tr><td><code>Positional</code></td><td>نظام موضعي</td></tr>
+<tr><td><code>Base</code></td><td>أساس النظام</td></tr>
+<tr><td><code>LSD</code></td><td>أقل رقم أهمية</td></tr>
+<tr><td><code>MSD</code></td><td>أعلى رقم أهمية</td></tr>
+<tr><td><code>Division-Remainder</code></td><td>طريقة القسمة والباقي</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>40</b></div>
+      <div class="row"><span>حجم الملف</span><b>190 KB</b></div>
+      <div class="row"><span>النوع</span><b>محاضرة</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lec-03b-number-systems-2.pdf&title=Number%20Systems%20—%20Part%202">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lec-03b-number-systems-2.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">نوعان من أنظمة الأعداد</a>
+<a href="#s2">الأنظمة الأربعة بالتفصيل</a>
+<a href="#s3">قواعد التحويل</a>
+<a href="#s4">الكسور في النظام الثنائي</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>أكبر قيمة لرقم واحد = الأساس − 1 (سؤال مباشر بيتكرر).</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>التحويل بين أي أساسين بيتم عبر العشري كخطوة وسيطة.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>3 بت لكل رقم octal و 4 بت لكل رقم hex — احفظها بالعكس كمان.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الكسور: القوى سالبة بعد العلامة، والضرب في 2 طريقة التحويل.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lecture-03.html"><div class="k">السابق</div><div class="t">03. Number Systems and Representation</div></a><a class="next" href="lecture-04.html"><div class="k">التالي</div><div class="t">04. Operations on Data and Logic Operations</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

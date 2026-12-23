@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classes and Objects — OOP — CS 101</title>
+<meta name="description" content="مبادئ OOP الأربعة، والفرق بين Property و Method، والأحداث (Events)، و ByVal مقابل ByRef.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="lectures.html">المحاضرات</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>09</span></div>
+  <h1>الكلاسات والكائنات والبرمجة الكائنية</h1>
+  <div class="sub">Classes &amp; Objects — OOP</div>
+  <p class="dek">المحاضرة دي بتقدّم البرمجة الكائنية من منظور عملي (Visual Basic .NET): إيه الكلاس، إيه الكائن، وإزاي بتغلّف البيانات والعمليات مع بعض.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">الفكرة الأساسية</h2>
+<p>كل مبرمج عايز <b>أقصى تأثير بأقل مجهود</b>: بيئة برمجة سهلة، برامج تشتغل على أكتر من منصّة <b>(platforms)</b>، وكود قابل لإعادة الاستخدام <b>(reusable code)</b>.</p>
+<p>أساس الـ <b>OOP</b> هو البيانات والعمليات اللي بتتم عليها مع بعض. الـ <b>Object</b> بيحتوي على الاتنين: البيانات والعمليات اللي ممكن تتعمل عليها. مثال: الـ <b>list box</b> كائن، فيه بيانات في <b>Items collection</b> وعمليات اسمها <b>methods</b>.</p>
+
+<h2 id="s2">مبادئ OOP</h2>
+<table class="tbl">
+<tr><th>المبدأ</th><th>معناه</th></tr>
+<tr><td>Data Encapsulation</td><td>إخفاء المعلومات عن المستخدم والمبرمج. بتتواصل مع الكائن برسائل بتقول له إيه العملية المطلوبة، ومن غير ما تعرف إزاي بيخزّن أو بيرتّب بياناته من جوّه</td></tr>
+<tr><td>Data Hiding</td><td>بتخلّي المبرمج يركز على حل المشكلة بدل تفاصيل التخزين والتعامل مع البيانات — الكائن بيتولّى التفاصيل</td></tr>
+<tr><td>Inheritance</td><td>لما تعمل كلاس جديد على أساس كلاس أبسط موجود، الكلاس الجديد بيورث كل خصائصه، وتقدر تعدّل أو توسّع فيها</td></tr>
+<tr><td>Polymorphism</td><td>إعادة تعريف الـ methods والخصائص والعمليات بحيث تتصرف بشكل مختلف مع كائنات مختلفة</td></tr>
+<tr><td>Operator Overloading</td><td>إن العملية الواحدة يكون لها أكتر من وظيفة حسب السياق — زي <code>+</code> اللي بتجمع أرقام وبتوصل نصوص</td></tr>
+</table>
+
+<h2 id="s3">الكلاس والكائن</h2>
+<p>أبسط الكلاسات شبيهة بالـ <b>structures</b>: بتستخدمها لإنشاء أنواع بيانات جديدة، لكن في OOP بتستخدمها أكتر عشان تعمل كائنات من نوع بيحدده المستخدم ومعاها العمليات اللازمة للمعالجة والتخزين والعرض.</p>
+<p>أبسط طريقة لتعريف خاصية <b>(property)</b> في كلاس هي تعريف متغيّر عادي: <code>Public Name As String</code> جوّه الكلاس بيدّي أي كائن خاصية اسمها Name من نوع String.</p>
+<pre><code>Property Name As DataType
+    Get
+        ' الكود اللي بيتنفّذ وقت قراءة الخاصية
+    End Get
+    Set
+        ' الكود اللي بيتنفّذ وقت الكتابة في الخاصية
+    End Set
+End Property</code></pre>
+<p>تعريف متغيّرات <b>Public</b> في كلاس = إضافة خصائص. وإضافة إجراءات <b>Public</b> = إضافة <b>methods</b>. والمتغيّرات <b>Private</b> متاحة جوّه الكلاس بس ومبتتقريش من برّه.</p>
+<div class="note"><b>Method</b> = عمل بيقدر الكائن يعمله. مثال: list box بيقدر ينفّذ <b>Clear</b> على Items عشان يفضّيها، أو <b>Add</b> عشان يضيف عنصر.</div>
+
+<h2 id="s4">الأحداث (Events)</h2>
+<p>عشان تضيف حدث لكلاس، ثلاث خطوات بالترتيب:</p>
+<ol>
+<li>تعلن الحدث <b>(declare)</b> في تعريف الكلاس.</li>
+<li>تكتب كود في الكلاس بيرفع الحدث <b>(RaiseEvent)</b>.</li>
+<li>في البرنامج اللي بيستخدم الكلاس، تعرّف متغيّرات الكائن بكلمة <b>WithEvents</b> وتكتب إجراء استجابة للحدث.</li>
+</ol>
+
+<h2 id="s5">ByVal مقابل ByRef</h2>
+<table class="tbl">
+<tr><th></th><th>ByVal</th><th>ByRef</th></tr>
+<tr><td>اللي بيتبعت</td><td>قيمة المعامل</td><td>عنوان المعامل</td></tr>
+<tr><td>هل الدالة تقدر تغيّر الأصل؟</td><td>لا، لأنها مش عارفة عنوانه</td><td>أيوه، التغيير بيبقى دائم</td></tr>
+</table>
+
+<h2 id="s6">الـ Object Browser وقواعد العمل</h2>
+<p><b>Object Browser</b> بيخلّيك تشوف الكلاسات وخصائص الكائنات اللي اتعملت منها. و<b>Business rules</b> هي قواعد الشغل مكتوبة في الكود — ولما تحطها في تعريف الكلاس، كل المبرمجين المضطرين يستخدموا نفس الكلاس بيبقوا ملزمين بنفس القواعد.</p>
+<p>وفيه دوال مساعدة زي <b>StrConv()</b> اللي بتحوّل نص لأول حرف كبير والباقي صغير.</p>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>Class</code></td><td>قالب/كلاس</td></tr>
+<tr><td><code>Object</code></td><td>كائن</td></tr>
+<tr><td><code>Instance</code></td><td>نسخة من الكلاس</td></tr>
+<tr><td><code>Method</code></td><td>دالة/إجراء للكائن</td></tr>
+<tr><td><code>Property</code></td><td>خاصية</td></tr>
+<tr><td><code>Encapsulation</code></td><td>التغليف</td></tr>
+<tr><td><code>Inheritance</code></td><td>الوراثة</td></tr>
+<tr><td><code>Polymorphism</code></td><td>تعدّد الأشكال</td></tr>
+<tr><td><code>ByVal / ByRef</code></td><td>بالقيمة / بالعنوان</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>26</b></div>
+      <div class="row"><span>حجم الملف</span><b>467 KB</b></div>
+      <div class="row"><span>النوع</span><b>محاضرة</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lec-09-oop.pdf&title=Classes%20and%20Objects%20—%20OOP">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lec-09-oop.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">الفكرة الأساسية</a>
+<a href="#s2">مبادئ OOP</a>
+<a href="#s3">الكلاس والكائن</a>
+<a href="#s4">الأحداث (Events)</a>
+<a href="#s5">ByVal مقابل ByRef</a>
+<a href="#s6">الـ Object Browser وقواعد العمل</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>Encapsulation = إخفاء التنفيذ الداخلي والتواصل بالرسائل، و Data Hiding = إخفاء التفاصيل عن المبرمج.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>ByVal بتبعت القيمة ومش بتغيّر الأصل، ByRef بتبعت العنوان وبتغيّر الأصل.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الـ Property فيها Get و Set، والـ Public variable بتعمل خاصية تلقائيًا.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>خطوات الحدث: تعلن، ترفع، تستجيب بـ WithEvents.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lecture-07.html"><div class="k">السابق</div><div class="t">07. Intro to Programming and Control Statements</div></a><a class="next" href="lecture-10.html"><div class="k">التالي</div><div class="t">10. Database Systems and SQL</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

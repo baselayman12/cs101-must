@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Systems and SQL — CS 101</title>
+<meta name="description" content="تعريفات قواعد البيانات ووظايف الـ DBMS، النموذج العلاقي والمفاتيح، وأوامر SQL من CREATE لحد SELECT.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="lectures.html">المحاضرات</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>10</span></div>
+  <h1>أنظمة قواعد البيانات و SQL</h1>
+  <div class="sub">Database Systems &amp; SQL</div>
+  <p class="dek">المحاضرة دي هي الجسر بين النظري والـ SQL العملي: بتعرّف قاعدة البيانات والـ DBMS، النموذج العلاقي والمفاتيح والقيود، وبعدين تدخل على SQL.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">قبل قواعد البيانات: File Processing</h2>
+<p>قبل عصر قواعد البيانات، كانت البيانات بتتخزّن في ملفات منفصلة والمستخدمين بيوصلوا لها مباشرة من خلال برامج. ده بيعمل تكرار في البيانات وبيصعّب التكامل، ومن هنا جت فكرة <b>DBMS</b> و<b>Data Integration</b> و<b>Metadata</b>.</p>
+
+<h2 id="s2">التعريفات الأساسية</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>تعريفه</th></tr>
+<tr><td>Data</td><td>حقائق معروفة يمكن تسجيلها</td></tr>
+<tr><td>Database</td><td>مجموعة بيانات بتمثّل جزء من العالم الحقيقي، ومجموعة <b>logically coherent</b> (مش عشوائية)، ومصمّمة ومبنية ومُعبّاة لغرض محدّد</td></tr>
+<tr><td>DBMS</td><td>سوفتوير عام الغرض بيخزّن ويدير قواعد البيانات</td></tr>
+<tr><td>Database (بعد الـ DBMS)</td><td>مجموعة بيانات موصوفة ومترابطة بيخزّنها ويديرها DBMS عام الغرض</td></tr>
+</table>
+
+<h2 id="s3">وظايف الـ DBMS</h2>
+<ul>
+<li><b>Data Dictionary</b> — قاموس البيانات.</li>
+<li><b>Data Storage Management</b> — إدارة التخزين.</li>
+<li><b>Data Transformation and Presentation</b> — تحويل البيانات وعرضها.</li>
+<li><b>Security</b> و<b>Multi-user Access Control</b> — الأمان والتحكّم في وصول المستخدمين.</li>
+<li><b>Backup and Recovery</b> — النسخ الاحتياطي والاسترجاع.</li>
+<li><b>Data Integrity</b> — سلامة البيانات.</li>
+<li><b>Database Access Language</b> — لغة الوصول للبيانات.</li>
+<li><b>Database Communication Interface</b> — واجهة الاتصال.</li>
+</ul>
+
+<h2 id="s4">مزايا استخدام الـ DBMS</h2>
+<ol>
+<li><b>التحكّم في التكرار</b> — تكرار أقل في التخزين والتطوير والصيانة (توفير مساحة ومنع التعارض).</li>
+<li><b>تقييد الوصول غير المصرّح</b> — أمان وتفويض.</li>
+<li><b>تخزين دائم</b> للكائنات وهياكل البيانات.</li>
+<li><b>الاستنتاج والأفعال بالقواعد</b> — Inferencing and rules.</li>
+<li><b>واجهات متعددة للمستخدمين</b>.</li>
+<li><b>تمثيل علاقات معقّدة</b> بين البيانات.</li>
+<li><b>فرض قيود السلامة</b> — Integrity constraints.</li>
+<li><b>نسخ احتياطي واسترجاع</b>.</li>
+</ol>
+
+<h2 id="s5">أطراف قاعدة البيانات</h2>
+<p><b>DBA</b> (تفويض الوصول والمراقبة وضبط الأداء)، <b>Designers</b> (تحديد المتطلبات واختيار الهياكل)، <b>Users</b> (casual و parametric و sophisticated و stand-alone)، <b>System analysts</b> و<b>Application programmers</b>، <b>DBMS designers</b>، <b>Tool developers</b>، <b>Operators</b>.</p>
+<p>وواجهات الـ DBMS: menu-based، forms-based، GUI، natural language، specialized، واجهة للـ DBA، ولغة استعلام <b>(Query Language)</b>.</p>
+<p>والتصنيف بيتم حسب: <b>Data Model</b> (relational, network, hierarchical, object-oriented)، عدد المستخدمين، عدد المواقع (centralized / distributed)، والتكلفة.</p>
+
+<h2 id="s6">النموذج العلاقي (Relational Model)</h2>
+<p>قدّمه <b>Ted Codd</b> سنة 1970 وهو باحث في IBM، ومعظم مفاهيم ومنتجات قواعد البيانات مبنية عليه.</p>
+<table class="tbl">
+<tr><th>مصطلح غير رسمي</th><th>المصطلح الرسمي</th></tr>
+<tr><td>Table</td><td>Relation</td></tr>
+<tr><td>Column Header</td><td>Attribute</td></tr>
+<tr><td>All possible column values</td><td>Domain</td></tr>
+<tr><td>Row</td><td>Tuple</td></tr>
+<tr><td>Table definition</td><td>Schema of a relation</td></tr>
+<tr><td>Populated table</td><td>State of the relation</td></tr>
+</table>
+<h3>خصائص العلاقة</h3>
+<ul>
+<li>الصفوف ملهاش ترتيب معيّن، وترتيب الأعمدة مش مهم.</li>
+<li>قيم الأعمدة بتتاخد من الـ domain.</li>
+<li>القيم <b>atomic</b> — يعني مفيش قيمة مركّبة في خانة واحدة.</li>
+<li>ممكن يكون فيه <b>null</b>.</li>
+<li>اسم العلاقة فريد، وكل صف فريد (مفيش تكرار).</li>
+</ul>
+<p><b>Schema</b> = اسم العلاقة ومجموعة الأعمدة (intension)، و<b>Instance</b> = القيم الحالية (extension). والـ <b>Domain</b> هو مجموعة القيم المسموح بها لعمود أو أكتر، وممكن يكون بسيط زي CITY أو مركّب زي DATE = (DAY, MONTH, YEAR).</p>
+
+<h2 id="s7">المفاتيح (Keys)</h2>
+<table class="tbl">
+<tr><th>المفهوم</th><th>تعريفه</th></tr>
+<tr><td>Superkey</td><td>مجموعة أعمدة بتميّز كل صف بشكل فريد (مفيش صفين بنفس القيم)</td></tr>
+<tr><td>Key</td><td>Superkey مختصرة <b>minimal</b> — مينفعش تشيل منها عمود وتفضل مميّزة</td></tr>
+<tr><td>Candidate key</td><td>أي key في المخطط، وممكن يكون فيه أكتر من واحد</td></tr>
+<tr><td>Primary key</td><td>الـ candidate key المختارة رسميًا للتمييز</td></tr>
+<tr><td>Foreign key</td><td>مجموعة أعمدة في جدول بترجع لـ primary key في جدول تاني</td></tr>
+</table>
+<h3>القيود (Constraints)</h3>
+<ul>
+<li><b>Domain constraint</b> — كل قيمة لازم تكون atomic ومن الـ domain.</li>
+<li><b>Key constraint</b> — المفتاح بيميّز الصف بشكل فريد.</li>
+<li><b>Referential integrity</b> — قيمة الـ foreign key لازم تطابق primary key موجود أو تكون null.</li>
+<li><b>Semantic integrity</b> — قواعد على منطق البيانات: مرتب الموظف ميزيدش عن مديره، المقاعد المتاحة لازم تكون أكبر من صفر، تاريخ الميلاد قبل النهارده.</li>
+</ul>
+
+<h2 id="s8">SQL: تعريف البيانات (DDL)</h2>
+<p>أوامر DDL الرئيسية: <code>CREATE SCHEMA</code> (جزء من القاعدة يملكه مستخدم)، <code>CREATE TABLE</code> (جدول وأعمدته)، <code>CREATE VIEW</code> (جدول منطقي من جدول أو أكتر). وكل CREATE له <code>DROP</code> مكافئ.</p>
+<h3>خطوات إنشاء الجدول</h3>
+<ol>
+<li>حدّد الأعمدة وأنواع بياناتها.</li>
+<li>حدّد الأعمدة اللي ممكن تكون null واللي لأ.</li>
+<li>حدّد الأعمدة اللي لازم تكون فريدة (candidate keys).</li>
+<li>حدّد أزواج primary key / foreign key.</li>
+<li>حدّد القيم الافتراضية.</li>
+<li>حدّد القيود على الأعمدة.</li>
+<li>اعمل الجدول والفهارس المرتبطة بيه.</li>
+</ol>
+<pre><code>CREATE TABLE Customer (
+  C_ID      NUMBER PRIMARY KEY,
+  Name      VARCHAR2(50) NOT NULL,
+  City      VARCHAR2(30),
+  PCode     NUMBER(5)
+);</code></pre>
+<p>والتعديل والإزالة: <code>ALTER TABLE Customer ADD (Sex VARCHAR2(2))</code> و <code>DROP TABLE Customer</code>.</p>
+
+<h2 id="s9">Referential Integrity عند الحذف والتعديل</h2>
+<table class="tbl">
+<tr><th>الخيار</th><th>النتيجة</th></tr>
+<tr><td>Restrict</td><td>يمنع الحذف/التعديل لو فيه سجلات مرتبطة</td></tr>
+<tr><td>Cascade</td><td>ينفّذ الحذف/التعديل على السجلات المرتبطة كمان</td></tr>
+<tr><td>Set Null</td><td>يخلّي قيمة المفتاح الأجنبي null</td></tr>
+<tr><td>Set Default</td><td>يرجّعها للقيمة الافتراضية</td></tr>
+</table>
+<div class="note">الافتراضي في الحذف هو <b>RESTRICT</b>، وفي التعديل هو <b>CASCADE</b>.</div>
+
+<h2 id="s10">SQL: تعديل البيانات (DML)</h2>
+<pre><code>INSERT INTO Customer VALUES (017, 'XYZ Furniture', '55 Orman Str', 'Giza', 'Giza', 12613);
+
+INSERT INTO Product (P_ID, Description, Finish, Price, PL_id)
+VALUES (1, 'round Table', 'Cherry', 675, 8);
+
+INSERT INTO CA_Customer SELECT * FROM Customer WHERE State = 'CA';
+
+DELETE FROM Customer WHERE State = 'HI';
+DELETE FROM Customer;
+
+UPDATE Product SET Price = 775 WHERE P_ID = 7;</code></pre>
+
+<h2 id="s11">جملة SELECT</h2>
+<table class="tbl">
+<tr><th>الجزء</th><th>وظيفته</th></tr>
+<tr><td>SELECT</td><td>الأعمدة والتعبيرات اللي هترجع</td></tr>
+<tr><td>FROM</td><td>الجدول أو الجداول</td></tr>
+<tr><td>WHERE</td><td>شرط اختيار الصفوف</td></tr>
+<tr><td>GROUP BY</td><td>تجميع النتائج</td></tr>
+<tr><td>HAVING</td><td>شرط على المجموعات</td></tr>
+<tr><td>ORDER BY</td><td>ترتيب النتيجة</td></tr>
+</table>
+<pre><code>SELECT Description, Price
+FROM Product
+WHERE Price < 275;
+
+SELECT C.Name AS N, C.Address
+FROM Customer C
+WHERE Description LIKE '%Desk%' AND Price > 300;
+
+SELECT COUNT(*) FROM Order_line WHERE O_id = 1004;</code></pre>
+<div class="note"><b>ملاحظة مهمة:</b> مينفعش تخلط دالة تجميع (زي COUNT) مع أعمدة عادية في نفس الـ SELECT من غير GROUP BY.</div>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>Relation</code></td><td>علاقة/جدول</td></tr>
+<tr><td><code>Tuple</code></td><td>صف</td></tr>
+<tr><td><code>Attribute</code></td><td>عمود</td></tr>
+<tr><td><code>Domain</code></td><td>مدى القيم</td></tr>
+<tr><td><code>Schema</code></td><td>مخطط</td></tr>
+<tr><td><code>Instance</code></td><td>حالة البيانات الحالية</td></tr>
+<tr><td><code>Primary key</code></td><td>المفتاح الأساسي</td></tr>
+<tr><td><code>Foreign key</code></td><td>المفتاح الأجنبي</td></tr>
+<tr><td><code>DDL / DML</code></td><td>تعريف البيانات / تعديلها</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>68</b></div>
+      <div class="row"><span>حجم الملف</span><b>6.8 MB</b></div>
+      <div class="row"><span>النوع</span><b>محاضرة</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lec-10-databases.pdf&title=Database%20Systems%20and%20SQL">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lec-10-databases.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">قبل قواعد البيانات: File Processing</a>
+<a href="#s2">التعريفات الأساسية</a>
+<a href="#s3">وظايف الـ DBMS</a>
+<a href="#s4">مزايا استخدام الـ DBMS</a>
+<a href="#s5">أطراف قاعدة البيانات</a>
+<a href="#s6">النموذج العلاقي (Relational Model)</a>
+<a href="#s7">المفاتيح (Keys)</a>
+<a href="#s8">SQL: تعريف البيانات (DDL)</a>
+<a href="#s9">Referential Integrity عند الحذف والتعديل</a>
+<a href="#s10">SQL: تعديل البيانات (DML)</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الفرق بين Superkey و Key: الـ Key لازم تكون minimal.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>Referential integrity: الـ foreign key يطابق primary موجود أو null.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الافتراضي RESTRICT في الحذف و CASCADE في التعديل.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>مينفعش تستخدم دالة تجميع في WHERE — لازم HAVING.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>ترتيب المعالجة: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lecture-09.html"><div class="k">السابق</div><div class="t">09. Classes and Objects — OOP</div></a><a class="next" href="lecture-11.html"><div class="k">التالي</div><div class="t">11. Internet Technologies</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

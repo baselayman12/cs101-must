@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Software — CS 101</title>
+<meta name="description" content="أنواع السوفتوير، الفرق بين النظامي والتطبيقي، وأدوار الـ OS والـ Compiler والـ Loader والـ Linker والـ Interpreter.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="lectures.html">المحاضرات</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>06</span></div>
+  <h1>برمجيات الحاسب</h1>
+  <div class="sub">Computer Software</div>
+  <p class="dek">المحاضرة دي بتفصّل عالم السوفتوير: يعني إيه برنامج، وأنواعه، ومكوّنات السوفتوير النظامي اللي بتخلّي الكود يشتغل فعلاً.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">Software و Hardware</h2>
+<p>أي حاجة بتتخزّن إلكترونيًا — تعليمات أو بيانات — هي <b>software</b>. والـ <b>hardware</b> هو اللي بيلمس، زي وحدات التخزين والماوس والكيبورد والـ CPU والشاشة.</p>
+<p>السوفتوير بيتحمّل في التخزين (هارد أو ذاكرة أو RAM)، وأول ما يتحمّل بيقدر الـ CPU ينفّذه. وبيحصل إن التعليمات تتنقل من الـ application software للـ system software للـ hardware اللي بيستقبلها كـ <b>machine code</b>، وكل تعليمة بتخلّي الجهاز يعمل عملية: ينقل بيانات، يعمل حساب، أو يغيّر مسار التنفيذ.</p>
+
+<h2 id="s2">مفاهيم أساسية</h2>
+<ul>
+<li><b>Software licensing</b> — حماية من مُنتِجي البرامج لمنع الاستخدام غير المصرّح به.</li>
+<li><b>Software upgrades</b> — نسخة منقّحة بتحتوي إصلاح مشاكل معروفة وإضافات لقدرات موجودة.</li>
+<li><b>Global software support</b> — البرامج الموزّعة عالميًا ممكن تحتاج دعم خاص بسبب ظروف سياسية واقتصادية محلية.</li>
+</ul>
+
+<h2 id="s3">أنواع التعليمات</h2>
+<table class="tbl">
+<tr><th>النوع</th><th>معناه</th></tr>
+<tr><td>Sequential</td><td>تعليمات بتتنفّذ واحدة ورا التانية</td></tr>
+<tr><td>Conditional</td><td>مجموعات تعليمات مختلفة بتتنفّذ حسب قيمة بيانات معيّنة (if)</td></tr>
+<tr><td>Iterative</td><td>تعليمات بتتكرر وبتعتمد على قيمة (loop)</td></tr>
+</table>
+<p>ولو فيه أكتر من معالج، التعليمات ممكن تتنفّذ في نفس الوقت.</p>
+
+<h2 id="s4">أنواع السوفتوير</h2>
+<p>خمس تصنيفات شائعة: <b>System Software</b>، <b>Programming Software</b>، <b>Application Software</b>، <b>Open Source Software (OSS)</b>، <b>Proprietary Software</b>.</p>
+
+<h2 id="s5">System Software</h2>
+<p>بيشمل نظام التشغيل وكل الأدوات اللي بتخلّي الجهاز يشتغل. أي سوفتوير بيدير ويتحكّم في الـ hardware عشان الـ application software يقدر يعمل مهامه.</p>
+<h3>Operating System</h3>
+<p>البرنامج اللي بيخلّي الجهاز يشتغل فعلاً، وبيمكّن كل البرامج التانية. بينظّم ويتحكّم في الـ hardware، وبيعمل كواجهة بين برامج التطبيقات والـ hardware. أمثلة: Windows، Linux، Unix، Mac OS.</p>
+<h3>Compiler</h3>
+<p>برنامج بيقرأ برنامج بلغة المصدر <b>(source language)</b> ويترجمه لبرنامج مكافئ بلغة الهدف <b>(target language)</b> — مثلاً C أو Pascal أو FORTRAN أو C++ أو ADA إلى <b>machine language</b>.</p>
+<h3>Loader</h3>
+<p>الجزء المسؤول في نظام التشغيل عن تحميل البرامج في الذاكرة وتجهيزها للتنفيذ ثم تنفيذها. عادةً جزء من الـ kernel وبيتحمّل وقت الـ boot ويفضل في الذاكرة. في Unix هو المعالج لنداء النظام <code>execve()</code>.</p>
+<h3>Linker</h3>
+<p>بياخد ملف أو أكتر من الـ objects اللي طلعت من الـ compiler ويجمّعها في برنامج تنفيذي واحد. ممكن ياخد objects من مجموعة اسمها <b>library</b>، وبيرتّب الـ objects في مساحة عناوين البرنامج.</p>
+<h3>Interpreter</h3>
+<p>بيترجم وينفّذ التعليمات <b>سطر بسطر</b> أو وحدة بوحدة، ولازم يقدر يحلّل تعليمات لغة المصدر. مثال: أنظمة Lisp.</p>
+<div class="note"><b>الفرق اللي بيتسأل كتير:</b> Compiler بيترجم البرنامج كله قبل التنفيذ، Interpreter بيترجم وينفّذ في نفس الوقت.</div>
+
+<h2 id="s6">Application Software</h2>
+<p>برامج بتعمل شغل حقيقي للمستخدم: أنظمة المرتبات، إدارة المخازن، قواعد بيانات الطلاب، معالجة النصوص، الجداول، قواعد البيانات.</p>
+<table class="tbl">
+<tr><th>النوع</th><th>وظيفته</th><th>أمثلة</th></tr>
+<tr><td>Word Processor</td><td>إنشاء وتحرير وطباعة المستندات، تدقيق إملائي، تنسيق، حفظ</td><td>Microsoft Word, WordPerfect</td></tr>
+<tr><td>Spreadsheet</td><td>أرقام ومعادلات وحسابات: ميزانيات، مرتبات، درجات</td><td>Excel, Lotus 123</td></tr>
+<tr><td>Graphic Presentation</td><td>عروض تقديمية وصوت وأنيميشن</td><td>PowerPoint, Harvard Graphics</td></tr>
+<tr><td>DBMS</td><td>أكثر من مستخدم يخزّنوا ويوصلوا ويعالجوا البيانات</td><td>Access, dBASE, Oracle</td></tr>
+</table>
+
+<h2 id="s7">Open Source مقابل Proprietary</h2>
+<ul>
+<li><b>Open Source (OSS)</b> — الكود المصدري متاح بترخيص بيسمح بالاستخدام والتعديل والتحسين وإعادة التوزيع، وبيتطوّر بشكل تعاوني عام. أمثلة: Linux، Firefox، Apache.</li>
+<li><b>Proprietary (non-free)</b> — قيود على الاستخدام والنسخ والتعديل، بوسائل قانونية أو تقنية أو الاتنين. مثال: Microsoft، AutoCAD، Norton Antivirus.</li>
+</ul>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>System software</code></td><td>برمجيات النظام</td></tr>
+<tr><td><code>Application software</code></td><td>برمجيات التطبيقات</td></tr>
+<tr><td><code>Compiler</code></td><td>مترجم كامل</td></tr>
+<tr><td><code>Interpreter</code></td><td>مفسّر</td></tr>
+<tr><td><code>Loader</code></td><td>محمّل</td></tr>
+<tr><td><code>Linker</code></td><td>رابط</td></tr>
+<tr><td><code>Library</code></td><td>مكتبة برمجية</td></tr>
+<tr><td><code>OSS</code></td><td>مفتوح المصدر</td></tr>
+<tr><td><code>Proprietary</code></td><td>مغلق المصدر</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>31</b></div>
+      <div class="row"><span>حجم الملف</span><b>675 KB</b></div>
+      <div class="row"><span>النوع</span><b>محاضرة</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lec-06-software.pdf&title=Computer%20Software">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lec-06-software.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">Software و Hardware</a>
+<a href="#s2">مفاهيم أساسية</a>
+<a href="#s3">أنواع التعليمات</a>
+<a href="#s4">أنواع السوفتوير</a>
+<a href="#s5">System Software</a>
+<a href="#s6">Application Software</a>
+<a href="#s7">Open Source مقابل Proprietary</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>Loader بيحمّل، Linker بيجمّع، Compiler بيترجم — كل واحد وظيفة مختلفة.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الـ OS هو الواجهة بين التطبيقات والـ hardware.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>OSS = الكود متاح وتقدر تعدّل وتوزّع، Proprietary = قيود قانونية/تقنية.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>التعليمات ثلاثة أنواع: sequential و conditional و iterative.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lecture-05.html"><div class="k">السابق</div><div class="t">05. Computer Organization</div></a><a class="next" href="lecture-07.html"><div class="k">التالي</div><div class="t">07. Intro to Programming and Control Statements</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

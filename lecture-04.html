@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations on Data and Logic Operations — CS 101</title>
+<meta name="description" content="ليه الحاسب ثنائي، والعمليات NOT و AND و OR و XOR، والأقنعة (Masks)، وعمليات الإزاحة Shift.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="lectures.html">المحاضرات</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>04</span></div>
+  <h1>العمليات على البيانات والعمليات المنطقية</h1>
+  <div class="sub">Operations on Data &amp; Logic Operations</div>
+  <p class="dek">المحاضرة دي بتشرح إزاي الحاسب بيتعامل مع البيانات على مستوى البت: العمليات المنطقية الأربعة، استخدامها في تعديل الأنماط (Masks)، وعمليات الإزاحة يمين وشمال.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">ليه الحاسب بيستخدم النظام الثنائي</h2>
+<p>الأنظمة الرقمية <b>(Digital Systems)</b> بتتعامل مع معلومات منفصلة <b>(discrete)</b> — عدد محدود من العناصر، زي 10 أرقام عشرية أو 26 حرف. والمعلومات جوّه الجهاز بتتمثل ثنائيًا.</p>
+<p>والإشارة الثنائية <b>(Binary Signal)</b> معناها حالتين بس: 1 و 0، أو true و false، أو on و off. الحالة الواحدة اسمها <b>bit</b>. والمقابل هو الإشارة التناظرية <b>(Analog Signal)</b> اللي بتاخد مدى مستمر من القيم.</p>
+<h3>ليه الثنائي بالتحديد؟</h3>
+<ul>
+<li>ينفع يتمثّل بـ <b>transistor</b> سهل التصنيع على السيليكون.</li>
+<li>ينفع تحط ملايين منه في شريحة صغيرة.</li>
+<li>إشارة <b>unambiguous</b> (1 أو 0، مفيش ما بينهم) → <b>noise immunity</b>: لو حصل تشويش أثناء النقل، القيمة الثنائية بتوصل صح لأن أي جهد تحت الحد = off وفوقه = on.</li>
+</ul>
+<div class="note">الذاكرة منظّمة في مجموعات من 8 بت، وكل مجموعة اسمها <b>Byte</b>.</div>
+
+<h2 id="s2">العمليات المنطقية على مستوى البت</h2>
+<p>لو اعتبرنا 0 = false و 1 = true، نقدر نطبّق عمليات <b>Boolean algebra</b> (نسبةً لـ George Boole) على البتات. فيه أربع عمليات أساسية:</p>
+<table class="tbl">
+<tr><th>العملية</th><th>النوع</th><th>القاعدة</th></tr>
+<tr><td>NOT</td><td>Unary (مدخل واحد)</td><td>الناتج عكس المدخل: 0→1 و 1→0</td></tr>
+<tr><td>AND</td><td>Binary</td><td>الناتج 1 لو المدخلين 1، وغير كده 0</td></tr>
+<tr><td>OR</td><td>Binary</td><td>الناتج 0 لو المدخلين 0، وغير كده 1</td></tr>
+<tr><td>XOR</td><td>Binary</td><td>زي OR بس لو المدخلين 1 الناتج 0 (exclusion)</td></tr>
+</table>
+<h3>حقائق سريعة</h3>
+<ul>
+<li><code>x AND 0 → 0</code> و <code>0 AND x → 0</code>.</li>
+<li><code>x OR 1 → 1</code> و <code>1 OR x → 1</code>.</li>
+<li><code>x XOR 1 → NOT x</code>.</li>
+<li>الـ XOR مش عملية جديدة، ممكن تتبني من التلاتة التانية: <code>x XOR y = [x AND (NOT y)] OR [(NOT x) AND y]</code>.</li>
+</ul>
+
+<h2 id="s3">العمليات على مستوى النمط (Pattern Level)</h2>
+<p>نفس العمليات بتتطبّق على نمط من n بت، والنتيجة نفس تطبيقها بت ببت. مثال: NOT على <code>10011000</code> = <code>01100111</code>. وAND على <code>10011000</code> و<code>00101010</code> = <code>00001000</code>.</p>
+
+<h2 id="s4">تطبيقات: تعديل نمط البتات بالأقنعة</h2>
+<p>العمليات الأربعة بتستخدم في أربع وظايف مختلفة، والقناع <b>(mask)</b> هو نمط بتتحكم بيه في نتيجة العملية:</p>
+<table class="tbl">
+<tr><th>العملية</th><th>الوظيفة</th><th>القناع</th></tr>
+<tr><td>NOT</td><td>Complementing — قلب كل البتات</td><td>—</td></tr>
+<tr><td>AND</td><td>Unsetting / Clearing — تصفير بتات معيّنة</td><td>0 في المكان المطلوب تصفيره و1 في الباقي</td></tr>
+<tr><td>OR</td><td>Setting — تثبيت بتات على 1</td><td>1 في المكان المطلوب و0 في الباقي</td></tr>
+<tr><td>XOR</td><td>Flipping — عكس بتات معيّنة</td><td>1 في المكان المطلوب عكسه و0 في الباقي</td></tr>
+</table>
+<p>مثال: عايز تصفّر الخمس بتات الشمال في النمط <code>10100110</code>؟ القناع يبقى <code>00000111</code> والنتيجة <code>00000110</code>. ولو عايز تثبّتهم على 1، القناع <code>11111000</code> والنتيجة <code>11111110</code>.</p>
+
+<h2 id="s5">عمليات الإزاحة (Shift Operations)</h2>
+<p>الإزاحة بتنقل البتات وتغيّر مواضعها، يمين أو شمال، وبتتقسم لنوعين:</p>
+<h3>Logical Shift</h3>
+<p>بتتطبّق على نمط مش بيمثّل عدد بإشارة. في الإزاحة الشمال، البت الأكثر شمالاً بيتشال وبيتضاف صفر على اليمين. وفي اليمين العكس.</p>
+<h3>Circular Shift (Rotate)</h3>
+<p>البت اللي بيطلع من ناحية بيدخل من الناحية التانية بدل ما يتشال — يعني بيلف.</p>
+<div class="note">لاحظ الفرق في الامتحان: <b>logical</b> = البت بيتشال ويحل مكانه صفر، <b>circular / rotate</b> = البت بيرجع من الناحية التانية.</div>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>Digital system</code></td><td>نظام رقمي</td></tr>
+<tr><td><code>Bit</code></td><td>أصغر وحدة بيانات</td></tr>
+<tr><td><code>Boolean algebra</code></td><td>جبر بول</td></tr>
+<tr><td><code>Mask</code></td><td>قناع بتات</td></tr>
+<tr><td><code>Logical shift</code></td><td>إزاحة منطقية</td></tr>
+<tr><td><code>Circular shift</code></td><td>إزاحة دائرية</td></tr>
+<tr><td><code>Noise immunity</code></td><td>مناعة ضد التشويش</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>36</b></div>
+      <div class="row"><span>حجم الملف</span><b>4.1 MB</b></div>
+      <div class="row"><span>النوع</span><b>محاضرة</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lec-04-logic-operations.pdf&title=Operations%20on%20Data%20and%20Logic%20Operations">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lec-04-logic-operations.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">ليه الحاسب بيستخدم النظام الثنائي</a>
+<a href="#s2">العمليات المنطقية على مستوى البت</a>
+<a href="#s3">العمليات على مستوى النمط (Pattern Level)</a>
+<a href="#s4">تطبيقات: تعديل نمط البتات بالأقنعة</a>
+<a href="#s5">عمليات الإزاحة (Shift Operations)</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>XOR بيطلّع 0 لو المدخلين 1 — ده الفرق الوحيد بينه وبين OR.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>AND للتصفير (unset)، OR للتثبيت (set)، XOR للعكس (flip) — والقناع بيتحدد على أساس كده.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>ليه الثنائي؟ transistor سهل، ملايين على شريحة، وإشارة غير ملتبسة = مناعة ضد التشويش.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الإزاحة المنطقية بتدخّل صفر، والدائرية بترجّع البت من الناحية التانية.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lecture-03b.html"><div class="k">السابق</div><div class="t">03B. Number Systems — Part 2</div></a><a class="next" href="lecture-05.html"><div class="k">التالي</div><div class="t">05. Computer Organization</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

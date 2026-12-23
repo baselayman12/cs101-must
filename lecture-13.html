@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating Systems and Windows — CS 101</title>
+<meta name="description" content="وظايف نظام التشغيل وأنواعه، الذاكرة الافتراضية والإقلاع، ومكوّنات واجهة ويندوز من الشريط لصندوق الحوار.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="lectures.html">المحاضرات</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>13</span></div>
+  <h1>أنظمة التشغيل وويندوز</h1>
+  <div class="sub">Operating Systems &amp; Windows</div>
+  <p class="dek">المحاضرة دي بتجمع النظري (وظايف نظام التشغيل وإدارة الذاكرة والإقلاع) مع العملي (كل جزء في واجهة ويندوز باسمه ووظيفته).</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">يعني إيه نظام تشغيل</h2>
+<p>أهم برنامج بيشتغل على جهازك، وبيتحكّم في كل البرامج التانية. كل جهاز لازم يكون عنده واحد عشان يشغّل أي تطبيق، وهو أول حاجة بتتحمّل.</p>
+<p>وهو كمان الواجهة بين الجهاز والمستخدم، ومسؤول عن إدارة وتنسيق الأنشطة ومشاركة موارد الجهاز. ومن مهامه الأساسية:</p>
+<ul>
+<li>التعرّف على الإدخال من الكيبورد والماوس.</li>
+<li>إرسال الإخراج للشاشة.</li>
+<li>متابعة الملفات والمجلدات على القرص.</li>
+<li>التحكّم في الأجهزة الطرفية زي مشغّلات الأقراص والطابعات.</li>
+</ul>
+
+<h2 id="s2">أنواع أنظمة التشغيل</h2>
+<table class="tbl">
+<tr><th>النوع</th><th>خصائصه</th></tr>
+<tr><td>Single-user, single-task</td><td>مستخدم واحد يعمل حاجة واحدة في المرة</td></tr>
+<tr><td>Multi-user, multi-task</td><td>أكثر من مستخدم يشغّلوا برامج في نفس الوقت، وممكن مئات أو آلاف المستخدمين</td></tr>
+<tr><td>Real-Time (RTOS)</td><td>تحكّم في ماكينات وأجهزة علمية وأنظمة صناعية، واجهة مستخدم قليلة جدًا، والموارد بتُدار بحيث العملية تتنفّذ بنفس الشكل كل مرة</td></tr>
+<tr><td>Single-user, multi-tasking</td><td>النوع الشائع في الأجهزة الشخصية: Windows و macOS — مستخدم واحد وعدة برامج في نفس الوقت</td></tr>
+</table>
+<p>والنظام بيوفّر منصّة برمجية تشتغل فوقها التطبيقات، والتطبيقات لازم تكون مكتوبة لنظام معيّن — يعني اختيار نظام التشغيل بيحدد البرامج اللي تقدر تشغّلها.</p>
+
+<h2 id="s3">إدارة الذاكرة</h2>
+<p>مهمّتين أساسيتين: كل عملية لازم يكون عندها ذاكرة كافية للتنفيذ، ومتنفعش تتجاوز مساحة عملية تانية ولا عملية تانية تتجاوزها. وكمان أنواع الذاكرة المختلفة لازم تستخدم بشكل صح عشان كل عملية تشتغل بأعلى كفاءة.</p>
+<h3>Cache</h3>
+<p>جزء من ذاكرة الجهاز بيحتفظ مؤقتًا بالبيانات اللي اتستخدمت قريب عشان يسرّع الوصول المتكرر، فبيوفّر وصول سريع من غير انتظار تحميل.</p>
+<h3>RAM</h3>
+<p>أشهر شكل للذاكرة، و«random access» معناها إنك توصل لأي خلية مباشرة لو عرفت الصف والعمود. كل ما الـ RAM تكبر، البرامج تشتغل أسرع. نوعيها <b>DRAM</b> و<b>SRAM</b> (الأخيرة أسرع وأغلى). ولو الكهرباء قُطعت، كل اللي في الـ RAM بيضيع لو مش متحفظ على الهارد.</p>
+<h3>الذاكرة الافتراضية (Virtual Memory)</h3>
+<p>طريقة لاستخدام مساحة على القرص الصلب لتوفير ذاكرة إضافية، بتحاكي RAM إضافية. في ويندوز، حجمها المتاح = مقدار الـ RAM الفاضي + مساحة القرص المخصّصة لملف التبديل. وملف التبديل <b>(Swap file)</b> مساحة على الهارد بتتخصّص للذاكرة الافتراضية، وممكن يكون مؤقت أو دائم.</p>
+
+<h2 id="s4">بدء تشغيل الجهاز (Booting)</h2>
+<ol>
+<li>أول ما تشغّل الكهرباء، أول برنامج بيشتغل هو مجموعة تعليمات في الـ <b>ROM</b>.</li>
+<li>بيتأكد إن كل حاجة شغالة صح: بيختبر الـ CPU والذاكرة و<b>BIOS</b> من الأخطاء.</li>
+<li>بعد النجاح، بيبدأ يشغّل مشغّلات الأقراص ويلاقي أول جزء من نظام التشغيل: <b>Bootstrap loader</b>.</li>
+<li>الـ Bootstrap loader برنامج صغير وظيفته الوحيدة إنه يحمّل نظام التشغيل في الذاكرة ويخلّيه يبدأ العمل.</li>
+<li>بيجهّز برامج التشغيل الصغيرة <b>(drivers)</b> اللي بتتعامل مع الـ hardware، ويقسّم الذاكرة ومعلومات المستخدم والتطبيقات.</li>
+<li>بيعمل هياكل البيانات اللازمة للتواصل بين الأنظمة الفرعية والتطبيقات، وبعدها بيسلّم التحكّم لنظام التشغيل.</li>
+</ol>
+
+<h2 id="s5">إزاي تعطي أوامر للنظام</h2>
+<p>الأمر الأول كان زرار التشغيل اللي بدأ عملية الـ boot. وبعد كده الأوامر ممكن تتكتب بثلاث طرق: من الكيبورد، بالتأشير والنقر بالماوس <b>(GUI)</b>، أو من برنامج تاني.</p>
+<p><b>GUI</b> = صورة بدل كلمة أو كلمات لإصدار الأوامر. و Windows و Macintosh الاتنين GUI، وليهم معايير مشتركة في: المؤشرات وأجهزة التأشير، والأيقونات، وسطح المكتب، والنوافذ، والقوائم.</p>
+
+<h2 id="s6">عناصر الواجهة</h2>
+<table class="tbl">
+<tr><th>العنصر</th><th>وظيفته</th></tr>
+<tr><td>Pointer</td><td>سهم بيتحرّك مع الماوس؛ و<b>I-Beam</b> بيستخدم لتحديد النصوص</td></tr>
+<tr><td>Cursor</td><td>بيبيّن مكان الكتابة</td></tr>
+<tr><td>Icon</td><td>صورة صغيرة بتمثّل أمر أو ملف أو نافذة، وممكن تكون <b>object icon</b> أو <b>shortcut</b></td></tr>
+<tr><td>Window</td><td>منطقة من الشاشة فيها برنامج أو ملف، وتقدر تحرّكها وتغيّر حجمها</td></tr>
+<tr><td>Menu</td><td>قائمة خيارات، ممكن تنزل <b>(pull down)</b> أو تظهر <b>(pop up)</b></td></tr>
+<tr><td>Taskbar</td><td>بيوضّح النوافذ والبرامج المفتوحة، وبتبدّل بينهم بالنقر</td></tr>
+<tr><td>System Tray</td><td>برامج شغالة في الخلفية بدأها النظام: مضاد فيروسات، الساعة، الصوت</td></tr>
+<tr><td>Quick Launch</td><td>أزرار بفتحة واحدة تفتح برامج</td></tr>
+<tr><td>Start Button</td><td>وصول للبرامج وإعدادات ويندوز (أسفل الشمال افتراضيًا)</td></tr>
+</table>
+<h3>أجزاء النافذة</h3>
+<ul>
+<li><b>Title bar</b> — فيه اسم التطبيق أو المستند وأيقونة صغيرة.</li>
+<li><b>Minimize</b> — بيخفي النافذة وتفتحها من الشريط.</li>
+<li><b>Maximize / Restore</b> — بتاخد الشاشة كلها، وبالنقر تاني بترجع.</li>
+<li><b>Close</b> — بتقفل النافذة (ولو آخر نافذة، بيخرج البرنامج).</li>
+<li><b>Menu bar</b> — أسماء القوائم؛ وفيه عناصر بمؤشر سهم (قائمة فرعية) أو ثلاث نقط (صندوق حوار) أو علامة صح (تشغيل/إيقاف).</li>
+<li><b>Scroll bar</b> — للتحرّك في المستند، والمربّع المتحرّك بيبيّن موقعك.</li>
+<li><b>Status bar</b> — معلومات عن التنسيق والأخطاء والرسائل وحالة التطبيق.</li>
+</ul>
+<h3>صندوق الحوار (Dialog Box)</h3>
+<p>فيه: <b>List box</b>، <b>Spin control</b>، <b>Slider</b>، <b>Drop-down list</b>، <b>Radio button</b>، <b>Checkbox</b>، <b>Text box</b>.</p>
+
+<h2 id="s7">برامج ويندوز الأساسية</h2>
+<table class="tbl">
+<tr><th>البرنامج</th><th>وظيفته</th></tr>
+<tr><td>My Computer</td><td>كل مجلد وملف على الجهاز</td></tr>
+<tr><td>Recycle Bin</td><td>الملفات المحذوفة بتروح هنا مؤقتًا قبل الحذف النهائي</td></tr>
+<tr><td>My Documents</td><td>مكان مستنداتك — والأفضل تفصل ملفاتك عن ملفات البرامج عشان النسخ الاحتياطي يبقى أسهل</td></tr>
+<tr><td>Network Neighborhood</td><td>موارد الشبكة والأجهزة المتوصّلة، ومشاركة الملفات والطابعات</td></tr>
+</table>
+<p>و<b>Logoff</b> بيقفل ملفك الشخصي أو يبدّل مستخدم، و<b>Shutdown</b> الطريقة الآمنة اللي بتحفظ الإعدادات والملفات قبل القفل.</p>
+<div class="note"><b>تنبيه:</b> متلخبطش بين <b>Windows Explorer</b> (بيستكشف جوّه جهازك) و<b>Internet Explorer</b> (بيستكشف برّه جهازك).</div>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>Operating System</code></td><td>نظام التشغيل</td></tr>
+<tr><td><code>RTOS</code></td><td>نظام تشغيل فوري</td></tr>
+<tr><td><code>Virtual memory</code></td><td>ذاكرة افتراضية</td></tr>
+<tr><td><code>Swap file</code></td><td>ملف تبديل</td></tr>
+<tr><td><code>Bootstrap loader</code></td><td>محمّل الإقلاع</td></tr>
+<tr><td><code>GUI</code></td><td>واجهة رسومية</td></tr>
+<tr><td><code>Taskbar</code></td><td>شريط المهام</td></tr>
+<tr><td><code>Dialog box</code></td><td>صندوق حوار</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>73</b></div>
+      <div class="row"><span>حجم الملف</span><b>2.4 MB</b></div>
+      <div class="row"><span>النوع</span><b>محاضرة</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lec-13-operating-systems.pdf&title=Operating%20Systems%20and%20Windows">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lec-13-operating-systems.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">يعني إيه نظام تشغيل</a>
+<a href="#s2">أنواع أنظمة التشغيل</a>
+<a href="#s3">إدارة الذاكرة</a>
+<a href="#s4">بدء تشغيل الجهاز (Booting)</a>
+<a href="#s5">إزاي تعطي أوامر للنظام</a>
+<a href="#s6">عناصر الواجهة</a>
+<a href="#s7">برامج ويندوز الأساسية</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الأنواع الأربعة: single-user single-task، multi-user multi-task، real-time، single-user multi-tasking.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الذاكرة الافتراضية = RAM فاضي + مساحة القرص المخصّصة للـ swap file.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>ترتيب الإقلاع: ROM → اختبار CPU/RAM/BIOS → bootstrap loader → نظام التشغيل.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>SRAM أسرع وأغلى من DRAM.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>أسماء عناصر الواجهة بتتسأل كتير: taskbar، system tray، title bar، status bar.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lecture-12.html"><div class="k">السابق</div><div class="t">12. Networking Concepts and Security</div></a><a class="next" href="lab-01-1.html"><div class="k">التالي</div><div class="t">01. Retrieving Data Using the SQL SELECT Statement</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

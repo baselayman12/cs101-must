@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Computer System — CS 101</title>
+<meta name="description" content="يعني إيه حاسب، إزاي اتطوّر عبر خمسة أجيال، وإيه المكوّنات اللي جوّاه من المعالج للذاكرة للسوفتوير.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="lectures.html">المحاضرات</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>01</span></div>
+  <h1>مقدمة في نظام الحاسب</h1>
+  <div class="sub">Introduction to Computer System</div>
+  <p class="dek">المحاضرة دي هي الأساس اللي كل حاجة بعدها بتتبني عليه: تعريف الحاسب، الأجيال الخمسة، مكوّنات الجهاز، وحدات الذاكرة، وأمن المعلومات، وأنواع السوفتوير وأنظمة التشغيل.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">الحاسب إيه بالظبط</h2>
+<p>الحاسب <b>(Computer)</b> جهاز إلكتروني متقدّم بياخد بيانات خام <b>(raw data)</b> من المستخدم كـ <b>input</b>، ويعالجها تحت تحكّم مجموعة تعليمات اسمها <b>program</b>، ويطلع النتيجة <b>(output)</b> ويحفظها للاستخدام بعد كده.</p>
+<p>وأي حاسب هو في الحقيقة مزيج من حاجتين لازم يشتغلوا مع بعض:</p>
+<ul>
+<li><b>Hardware</b> — الأجزاء المادية اللي تلمسها: المعالج، الذاكرة، الشاشة، الكيبورد.</li>
+<li><b>Software</b> — مجموعة البرامج والتعليمات اللي بتخلّي الـ hardware ينفّذ العمليات اللي المستخدم عايزها.</li>
+</ul>
+<div class="note"><b>خلّي بالك:</b> الـ hardware لوحده مش بيعمل حاجة. الجهاز من غير برنامج مجرد قطع معدنية.</div>
+
+<h2 id="s2">أجيال الحاسب الخمسة</h2>
+<p>الجيال بتتقسم حسب التكنولوجيا المستخدمة، وكل جيل حلّ مشاكل اللي قبله (الحجم، الحرارة، السرعة، لغة البرمجة).</p>
+<table class="tbl">
+<tr><th>الجيل</th><th>الفترة</th><th>التكنولوجيا</th><th>اللغات / النظام</th><th>أمثلة</th></tr>
+<tr><td>الأول</td><td>1940–1959</td><td>Vacuum tubes</td><td>Machine language، batch processing</td><td>ENIAC, EDVAC, EDSAC, UNIVAC-1</td></tr>
+<tr><td>الثاني</td><td>1959–1965</td><td>Transistors</td><td>Assembly + FORTRAN, COBOL، أول نظام تشغيل</td><td>IBM 1620, IBM 7094, CDC 1604</td></tr>
+<tr><td>الثالث</td><td>1965–1975</td><td>Integrated Circuits (IC)</td><td>Time-sharing، لغات عالية المستوى</td><td>IBM-360, Honeywell-6000</td></tr>
+<tr><td>الرابع</td><td>1975–1985</td><td>LSI &amp; VLSI، Microprocessors</td><td>شبكات، GUI، C و C++</td><td>IBM PC (1981)، Macintosh (1984)</td></tr>
+<tr><td>الخامس</td><td>1985–الآن</td><td>ULSI، AI</td><td>Parallel processing، Natural language</td><td>Desktop, Laptop, Ultrabook</td></tr>
+</table>
+<p>الجيل الأول كان ضخم واستهلاكه للكهرباء عالي جدًا، وبيدخل البيانات بـ <b>punch cards</b> و<b>paper tape</b>. الجيل الثاني أول واحد خزّن التعليمات في الذاكرة. الجيل الثالث شاف أول <b>IC</b> على إيد Jack Kilby وأول أجهزة تعمل <b>time-sharing</b>. الجيل الرابع هو اللي جاب الـ <b>Personal Computer</b> والـ <b>GUI</b> والـ <b>mouse</b> والشبكات اللي منها طلع الإنترنت.</p>
+
+<h2 id="s3">مكوّنات نظام الحاسب</h2>
+<p>أي جهاز بيتكوّن من أربع وحدات أساسية: <b>Input</b> و <b>Storage</b> و <b>CPU</b> و <b>Output</b>.</p>
+<h3>1. وحدة المعالجة المركزية (CPU)</h3>
+<p>هي <b>مخّ الجهاز</b>، جوّاها كل الحسابات والمقارنات وكل التحكّم في باقي الوحدات. بتتكوّن من جزئين:</p>
+<ul>
+<li><b>ALU (Arithmetic Logic Unit)</b> — بتنفّذ العمليات الحسابية (جمع، طرح، ضرب، قسمة) والمنطقية (مقارنات: &gt; , &lt; , &lt;= , &gt;= , =).</li>
+<li><b>CU (Control Unit)</b> — بتجيب التعليمات من الذاكرة <b>(fetch)</b> وتفكّها <b>(decode)</b> وتفسّرها وتبعت إشارات تحكّم لباقي المكوّنات عشان تنفّذها.</li>
+</ul>
+<h3>2. وحدة الذاكرة (Memory Unit)</h3>
+<p>مكان تخزين البيانات والتعليمات والنتائج المؤقتة. فيه نوعين:</p>
+<ul>
+<li><b>Primary Memory</b> — على اتصال مباشر بالـ CPU، بتحفظ المدخلات والعمليات المؤقتة والنتائج، زي <b>RAM</b>.</li>
+<li><b>Secondary Memory</b> — تخزين دائم للاستخدام على المدى الطويل، لأن الـ primary مش بتحفظ بعد ما الجهاز يتقفل.</li>
+</ul>
+
+<h2 id="s4">وحدات قياس الذاكرة</h2>
+<p>أصغر وحدة هي الـ <b>bit</b> وقيمتها إمّا 0 أو 1، والبايت = 8 بت. وكل وحدة بعدها = 1024 من اللي قبلها (يعني 2<sup>10</sup>):</p>
+<table class="tbl">
+<tr><th>الوحدة</th><th>القيمة</th><th>الوحدة</th><th>القيمة</th></tr>
+<tr><td>1 Nibble</td><td>4 bits</td><td>1 Gigabyte (GB)</td><td>1024 MB</td></tr>
+<tr><td>1 Byte</td><td>8 bits</td><td>1 Terabyte (TB)</td><td>1024 GB</td></tr>
+<tr><td>1 Kilobyte (KB)</td><td>1024 Byte</td><td>1 Petabyte (PB)</td><td>1024 TB</td></tr>
+<tr><td>1 Megabyte (MB)</td><td>1024 KB</td><td>1 Exabyte (EB)</td><td>1024 PB</td></tr>
+</table>
+<p>وبتكمل: <b>Zettabyte</b> = 1024 EB، و<b>Yottabyte</b> = 1024 ZB.</p>
+
+<h2 id="s5">أجهزة الإدخال والإخراج</h2>
+<h3>Input Devices</h3>
+<p>أي جهاز بيدخّل بيانات للجهاز: <b>Keyboard</b>، <b>Mouse</b> (بيحوّل حركة ثنائية الأبعاد لمؤشر على الشاشة)، <b>Scanner</b> (بيحوّل صورة أو نص مطبوع لصورة رقمية)، <b>Joystick</b>، و<b>Barcode Reader</b> و<b>MICR</b> (الشيكات في البنوك) و<b>OMR</b> (تصحيح الاختيار من متعدد).</p>
+<h3>Output Devices</h3>
+<p>الطابعات بتتقسم لثلاث أنواع مهمة: <b>Dot Matrix</b> (شريط ومطرقة، جودة ضعيفة)، <b>Inkjet</b> (بترشّ حبر على الورق)، <b>LaserJet</b> (ليزر، جودة عالية وسرعة عالية). والشاشة <b>(Monitor / VDU)</b> أنواعها <b>CRT</b> و<b>LCD</b> و<b>LED</b>.</p>
+
+<h2 id="s6">حذف البيانات واسترجاعها</h2>
+<p>حذف البيانات <b>(Data Deletion)</b> ليه أسباب عملية: توفير مساحة على القرص، إزالة بيانات مكرّرة، منع الوصول لمعلومات حساسة، أو مسح القرص بالكامل.</p>
+<p>والـ <b>Data Recovery</b> هو عملية إنقاذ بيانات فقدت أو اتلفت أو اتفرمت من الـ secondary storage. أشهر سيناريو: فشل نظام تشغيل أو عطل في وحدة تخزين أو حذف بالغلط — والهدف إنك تنقل كل الملفات المهمة لقرص تاني.</p>
+
+<h2 id="s7">أمن الحاسوب (Computer Security)</h2>
+<p>حماية أنظمة المعلومات من السرقة أو التلف في الـ hardware والـ software والبيانات نفسها، ومن تعطيل الخدمات أو توجيهها غلط. وبيغطّي أربع مجالات أساسية:</p>
+<table class="tbl">
+<tr><th>المبدأ</th><th>معناه</th></tr>
+<tr><td>Confidentiality</td><td>المستخدمين المصرّح لهم بس هما اللي يوصلوا للبيانات</td></tr>
+<tr><td>Integrity</td><td>المصرّح لهم بس هما اللي يقدروا يعدّلوا البيانات</td></tr>
+<tr><td>Availability</td><td>البيانات متاحة وقت ما تحتاجها</td></tr>
+<tr><td>Authentication</td><td>التأكد إنك بتتكلم فعلاً مع الشخص اللي فاكره</td></tr>
+</table>
+
+<h2 id="s8">السوفتوير وأنواعه</h2>
+<p><b>Software</b> هو مجموعة البرامج اللي بتتحكم في الـ hardware وتوسّع قدراته. وبيتقسم لثلاث عائلات:</p>
+<h3>1. System Software</h3>
+<p>برامج بتشغّل الجهاز نفسه وتتحكم فيه وتوسّع قدراته، بتتعامل مع الـ hardware على مستوى قريب جدًا. أمثلتها: <b>Operating System</b>، <b>Compiler</b>، <b>Interpreter</b>، <b>Assembler</b>.</p>
+<h3>2. Application Software</h3>
+<p>برامج بتخدم احتياج معين للمستخدم: <b>Payroll</b>، <b>Student Record</b>، <b>Inventory</b>، <b>Income Tax</b>، <b>Railways Reservation</b>، وحزمة <b>Microsoft Office</b> (Word, Excel).</p>
+<h3>3. Utility Software</h3>
+<p>برامج مساعدة لتحليل وتحسين وصيانة النظام: مضادات الفيروسات، أدوات تنظيف وإدارة الأقراص، برامج الضغط، وأدوات إعادة ترتيب الملفات <b>(Defragmenters)</b> زي WinRAR وWinZip.</p>
+
+<h2 id="s9">Compiler مقابل Interpreter</h2>
+<p>إحنا بنكتب البرنامج بلغة عالية المستوى <b>(source code)</b>، والجهاز مش بيفهم غير 0 و1 <b>(machine code)</b>. اللي بيترجم بينهم اسمه <b>Language Processor</b>، وليه نوعين:</p>
+<ul>
+<li><b>Compiler</b> — بيترجم البرنامج كله مرة واحدة ويطلع ملف تنفيذي، وبعد كده التنفيذ سريع.</li>
+<li><b>Interpreter</b> — بيترجم وينفّذ سطر بسطر، أبطأ في التنفيذ لكن أسهل في اكتشاف الأخطاء.</li>
+</ul>
+
+<h2 id="s10">أنواع أنظمة التشغيل</h2>
+<table class="tbl">
+<tr><th>النوع</th><th>وظيفته</th></tr>
+<tr><td>Single-user OS</td><td>مستخدم واحد يعمل حاجة واحدة في المرة</td></tr>
+<tr><td>Multi-user OS</td><td>أكثر من مستخدم على أجهزة مختلفة يشاركوا موارد نظام واحد</td></tr>
+<tr><td>Multi-tasking OS</td><td>مستخدم واحد ينفّذ أكثر من مهمة في نفس الوقت بدون فقد بيانات</td></tr>
+<tr><td>Multi-processing OS</td><td>تنفيذ أكثر من عملية (process) بشكل متزامن</td></tr>
+<tr><td>Embedded OS</td><td>نظام جوّه جهاز مخصّص: موبايل، كاميرا، غسالة، ATM</td></tr>
+<tr><td>Real-time OS</td><td>تحكّم في ماكينات وأنظمة صناعية بمواعيد زمنية صارمة</td></tr>
+</table>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>Hardware</code></td><td>المكوّنات المادية</td></tr>
+<tr><td><code>Software</code></td><td>البرامج والتعليمات</td></tr>
+<tr><td><code>CPU</code></td><td>وحدة المعالجة المركزية</td></tr>
+<tr><td><code>ALU</code></td><td>وحدة الحساب والمنطق</td></tr>
+<tr><td><code>CU</code></td><td>وحدة التحكّم</td></tr>
+<tr><td><code>RAM</code></td><td>ذاكرة عشوائية مؤقتة</td></tr>
+<tr><td><code>ROM</code></td><td>ذاكرة للقراءة فقط</td></tr>
+<tr><td><code>Bootstrap loader</code></td><td>محمّل نظام التشغيل</td></tr>
+<tr><td><code>Compiler</code></td><td>مترجم كامل</td></tr>
+<tr><td><code>Interpreter</code></td><td>مفسّر سطر بسطر</td></tr>
+<tr><td><code>Utility software</code></td><td>برامج مساعدة</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>55</b></div>
+      <div class="row"><span>حجم الملف</span><b>2.3 MB</b></div>
+      <div class="row"><span>النوع</span><b>محاضرة</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lec-01-intro.pdf&title=Introduction%20to%20Computer%20System">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lec-01-intro.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">الحاسب إيه بالظبط</a>
+<a href="#s2">أجيال الحاسب الخمسة</a>
+<a href="#s3">مكوّنات نظام الحاسب</a>
+<a href="#s4">وحدات قياس الذاكرة</a>
+<a href="#s5">أجهزة الإدخال والإخراج</a>
+<a href="#s6">حذف البيانات واسترجاعها</a>
+<a href="#s7">أمن الحاسوب (Computer Security)</a>
+<a href="#s8">السوفتوير وأنواعه</a>
+<a href="#s9">Compiler مقابل Interpreter</a>
+<a href="#s10">أنواع أنظمة التشغيل</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الجيل الأول = vacuum tubes + machine language، والثاني = transistors + أول نظام تشغيل.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>CPU = ALU + CU، والـ ALU هي المسؤولة عن المقارنات المنطقية كمان مش الحساب بس.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>1 Byte = 8 bits و 1 Nibble = 4 bits، وكل وحدة = 1024 من اللي قبلها.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>أمن الحاسوب أربع مبادئ: Confidentiality و Integrity و Availability و Authentication.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الفرق بين compiler و interpreter سؤال متكرر: compiler مرة واحدة، interpreter سطر بسطر.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a class="next" href="lecture-02.html"><div class="k">التالي</div><div class="t">02. Computer Generations and Applications</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

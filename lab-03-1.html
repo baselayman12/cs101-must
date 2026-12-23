@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporting Aggregated Data Using Group Functions — CS 101</title>
+<meta name="description" content="AVG و SUM و MIN و MAX و COUNT، والـ GROUP BY والـ HAVING، وتأثير الـ NULL على التجميع.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="sql.html">معامل SQL</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>03</span></div>
+  <h1>التقارير المجمّعة ودوال المجموعة</h1>
+  <div class="sub">Reporting Aggregated Data Using Group Functions</div>
+  <p class="dek">المعمل التالت بيعمل نقلة: من «هات الصفوف» لـ «هات إحصائيات عن مجموعات الصفوف». دوال المجموعة، ثم التجميع، ثم فلترة المجموعات بالـ HAVING.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">دوال المجموعة (Group Functions)</h2>
+<p>دوال بتشتغل على <b>مجموعة صفوف</b> وترجّع نتيجة واحدة لكل مجموعة.</p>
+<table class="tbl">
+<tr><th>الدالة</th><th>وظيفتها</th></tr>
+<tr><td>AVG</td><td>المتوسط</td></tr>
+<tr><td>SUM</td><td>المجموع</td></tr>
+<tr><td>MIN</td><td>أصغر قيمة</td></tr>
+<tr><td>MAX</td><td>أكبر قيمة</td></tr>
+<tr><td>COUNT</td><td>عدد الصفوف</td></tr>
+<tr><td>STDDEV</td><td>الانحراف المعياري</td></tr>
+<tr><td>VARIANCE</td><td>التباين</td></tr>
+</table>
+<pre><code>SELECT group_function(column), ...
+FROM   table
+[WHERE condition]
+[ORDER BY column];</code></pre>
+
+<h2 id="s2">استخدام الدوال</h2>
+<pre><code>SELECT AVG(salary), MAX(salary), MIN(salary), SUM(salary)
+FROM   employees
+WHERE  job_id LIKE '%REP%';</code></pre>
+<div class="note"><b>مهم:</b> <b>AVG</b> و<b>SUM</b> للأرقام بس، بينما <b>MIN</b> و<b>MAX</b> بيشتغلوا على الأرقام والنصوص والتواريخ.</div>
+<h3>COUNT</h3>
+<ul>
+<li><code>COUNT(*)</code> — عدد الصفوف في الجدول أو في المجموعة.</li>
+<li><code>COUNT(expr)</code> — عدد الصفوف اللي عندها <b>قيمة غير NULL</b> في العمود ده.</li>
+</ul>
+<pre><code>SELECT COUNT(*) FROM employees WHERE department_id = 50;
+
+SELECT COUNT(commission_pct) FROM employees WHERE department_id = 80;</code></pre>
+<h3>DISTINCT جوّه الدالة</h3>
+<pre><code>SELECT COUNT(DISTINCT department_id) FROM employees;</code></pre>
+<p>بيرجّع عدد القيم المختلفة غير الـ NULL.</p>
+
+<h2 id="s3">دوال المجموعة والـ NULL</h2>
+<p>دوال المجموعة <b>بتتجاهل</b> القيم NULL. فلو عايز تحسبها ضمن المتوسط، بتستخدم <b>NVL</b>:</p>
+<pre><code>SELECT AVG(commission_pct) FROM employees;                -- بتتجاهل NULL
+
+SELECT AVG(NVL(commission_pct, 0)) FROM employees;        -- بتحسبها صفر</code></pre>
+
+<h2 id="s4">تجميع البيانات بـ GROUP BY</h2>
+<p>الـ GROUP BY بيقسّم صفوف الجدول لمجموعات أصغر، وكل مجموعة بتطلع نتيجة واحدة:</p>
+<pre><code>SELECT column, group_function(column)
+FROM   table
+[WHERE condition]
+[GROUP BY group_by_expression]
+[ORDER BY column];
+
+SELECT department_id, AVG(salary)
+FROM   employees
+GROUP  BY department_id;</code></pre>
+<ul>
+<li>كل عمود في الـ SELECT <b>مش</b> جوّه دالة تجميع، <b>لازم</b> يكون في الـ GROUP BY.</li>
+<li>عمود الـ GROUP BY مش شرط يكون في الـ SELECT.</li>
+<li>ممكن تجمّع بأكتر من عمود:</li>
+</ul>
+<pre><code>SELECT department_id, job_id, SUM(salary)
+FROM   employees
+GROUP  BY department_id, job_id
+ORDER  BY department_id;</code></pre>
+
+<h2 id="s5">استعلامات غير قانونية</h2>
+<pre><code>-- خطأ: department_id مش في GROUP BY
+SELECT department_id, COUNT(last_name) FROM employees;
+
+-- صح
+SELECT department_id, COUNT(last_name) FROM employees GROUP BY department_id;
+
+-- خطأ: مينفعش دالة تجميع في WHERE
+SELECT department_id, AVG(salary)
+FROM   employees
+WHERE  AVG(salary) &gt; 8000
+GROUP  BY department_id;</code></pre>
+
+<h2 id="s6">الـ HAVING</h2>
+<p>الـ WHERE بيفلتر <b>الصفوف</b>، والـ HAVING بيفلتر <b>المجموعات</b>. ترتيب عمل السيرفر:</p>
+<ol>
+<li>الصفوف بتتجمّع.</li>
+<li>دالة المجموعة بتتطبّق.</li>
+<li>المجموعات اللي تحقق شرط HAVING بس هي اللي بتظهر.</li>
+</ol>
+<pre><code>SELECT column, group_function
+FROM   table
+[WHERE condition]
+[GROUP BY group_by_expression]
+[HAVING group_condition]
+[ORDER BY column];
+
+SELECT department_id, MAX(salary)
+FROM   employees
+GROUP  BY department_id
+HAVING MAX(salary) &gt; 10000;
+
+SELECT job_id, SUM(salary) PAYROLL
+FROM   employees
+WHERE  job_id NOT LIKE '%REP%'
+GROUP  BY job_id
+HAVING SUM(salary) &gt; 13000
+ORDER  BY SUM(salary);</code></pre>
+
+<h2 id="s7">تداخل دوال المجموعة</h2>
+<pre><code>SELECT MAX(AVG(salary))
+FROM   employees
+GROUP  BY department_id;</code></pre>
+<p>بيعرض أعلى متوسط مرتب بين الأقسام: الأولى بتحسب متوسط كل قسم، والتانية بتاخد أكبرهم.</p>
+
+<h2 id="s8">الخلاصة</h2>
+<pre><code>SELECT column, group_function
+FROM   table
+[WHERE condition]
+[GROUP BY group_by_expression]
+[HAVING group_condition]
+[ORDER BY column];</code></pre>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>Group function</code></td><td>دالة مجموعة</td></tr>
+<tr><td><code>GROUP BY</code></td><td>تجميع الصفوف</td></tr>
+<tr><td><code>HAVING</code></td><td>شرط على المجموعات</td></tr>
+<tr><td><code>NVL</code></td><td>استبدال NULL بقيمة</td></tr>
+<tr><td><code>Nesting</code></td><td>تداخل الدوال</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>33</b></div>
+      <div class="row"><span>حجم الملف</span><b>601 KB</b></div>
+      <div class="row"><span>النوع</span><b>معمل</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lab-03-1-group-functions.pdf&title=Reporting%20Aggregated%20Data%20Using%20Group%20Functions">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lab-03-1-group-functions.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">دوال المجموعة (Group Functions)</a>
+<a href="#s2">استخدام الدوال</a>
+<a href="#s3">دوال المجموعة والـ NULL</a>
+<a href="#s4">تجميع البيانات بـ GROUP BY</a>
+<a href="#s5">استعلامات غير قانونية</a>
+<a href="#s6">الـ HAVING</a>
+<a href="#s7">تداخل دوال المجموعة</a>
+<a href="#s8">الخلاصة</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>WHERE للصفوف و HAVING للمجموعات — أهم فرق في المعمل ده.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>COUNT(*) بيعدّ كل الصفوف، COUNT(col) بيتجاهل NULL.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>دوال المجموعة بتتجاهل NULL تلقائيًا، و NVL بتجبرها تحسبها.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>كل عمود في SELECT برّه دالة تجميع لازم يبقى في GROUP BY.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>مينفعش دالة تجميع في WHERE، بس ينفع في HAVING.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lab-01-2.html"><div class="k">السابق</div><div class="t">02. Restricting and Sorting Data</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

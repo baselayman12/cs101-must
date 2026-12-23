@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieving Data Using the SQL SELECT Statement — CS 101</title>
+<meta name="description" content="فئات أوامر SQL، أساسيات SELECT، التعبيرات الحسابية والـ NULL، الأسماء البديلة، ودمج النصوص.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <a href="sql.html">معامل SQL</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>01</span></div>
+  <h1>استرجاع البيانات بأمر SELECT</h1>
+  <div class="sub">Retrieving Data Using the SQL SELECT Statement</div>
+  <p class="dek">أول معمل SQL: الأساس اللي كل اللي بعده مبني عليه. أوامر SELECT وطريقة كتابتها، والعمليات الحسابية، والـ NULL، والأسماء البديلة، والـ DISTINCT.</p>
+</section>
+
+<main class="wrap layout">
+  <article class="prose">
+<h2 id="s1">فئات أوامر SQL</h2>
+<table class="tbl">
+<tr><th>الفئة</th><th>الأوامر</th><th>وظيفتها</th></tr>
+<tr><td>DML — Data Manipulation</td><td>SELECT, INSERT, UPDATE, DELETE, MERGE</td><td>التعامل مع البيانات نفسها</td></tr>
+<tr><td>DDL — Data Definition</td><td>CREATE, ALTER, DROP, RENAME, TRUNCATE, COMMENT</td><td>تعريف هيكل قاعدة البيانات</td></tr>
+<tr><td>DCL — Data Control</td><td>GRANT, REVOKE</td><td>الصلاحيات</td></tr>
+<tr><td>Transaction Control</td><td>COMMIT, ROLLBACK, SAVEPOINT</td><td>إدارة المعاملات</td></tr>
+</table>
+
+<h2 id="s2">قدرات SELECT</h2>
+<p>أمر SELECT بيعمل ثلاث حاجات:</p>
+<ul>
+<li><b>Projection</b> — اختيار أعمدة معيّنة.</li>
+<li><b>Selection</b> — اختيار صفوف معيّنة.</li>
+<li><b>Join</b> — الربط بين جدولين أو أكتر.</li>
+</ul>
+
+<h2 id="s3">الشكل الأساسي</h2>
+<pre><code>SELECT * | {[DISTINCT] column | expression [alias], ...}
+FROM   table;</code></pre>
+<ul>
+<li><b>SELECT</b> بتحدد الأعمدة اللي هتتعرض.</li>
+<li><b>FROM</b> بتحدد الجدول اللي فيه الأعمدة دي.</li>
+</ul>
+<pre><code>SELECT *
+FROM   departments;            -- كل الأعمدة وكل الصفوف
+
+SELECT department_id, location_id
+FROM   departments;            -- أعمدة محددة بس</code></pre>
+
+<h2 id="s4">قواعد كتابة أوامر SQL</h2>
+<ul>
+<li>SQL <b>مش حساسة لحالة الحروف</b> (case-insensitive).</li>
+<li>الأمر ممكن يتكتب على سطر أو أكتر.</li>
+<li>الكلمات المحجوزة <b>(keywords)</b> مينفعش تختصرها أو تقسّمها على سطرين.</li>
+<li>الأجزاء <b>(clauses)</b> بتتحط كل واحدة في سطر، والمسافات البادئة بتخلي القراءة أسهل.</li>
+<li>في SQL Developer ممكن تنهي الأمر بفاصلة منقوطة <b>(;)</b>، وهي إلزامية لو بتنفّذ أكتر من أمر مع بعض. وفي SQL*Plus الفاصلة إلزامية دايمًا.</li>
+</ul>
+<h3>شكل العناوين الافتراضي</h3>
+<ul>
+<li><b>SQL Developer:</b> العناوين متحاذية شمال وبتبان بحروف كبيرة.</li>
+<li><b>SQL*Plus:</b> عناوين النصوص والتواريخ شمال، وعناوين الأرقام يمين، وكلها بحروف كبيرة.</li>
+</ul>
+
+<h2 id="s5">التعبيرات الحسابية</h2>
+<p>بتتعمل على بيانات رقمية وتاريخية بالعمليات: <code>+</code> جمع، <code>-</code> طرح، <code>*</code> ضرب، <code>/</code> قسمة.</p>
+<pre><code>SELECT last_name, salary, salary + 300
+FROM   employees;</code></pre>
+<h3>أولوية العمليات</h3>
+<p>الضرب والقسمة قبل الجمع والطرح، والأقواس بتغيّر الترتيب:</p>
+<pre><code>SELECT last_name, salary, 12 * salary + 100      -- (12 × الراتب) + 100
+FROM   employees;
+
+SELECT last_name, salary, 12 * (salary + 100)    -- 12 × (الراتب + 100)
+FROM   employees;</code></pre>
+
+<h2 id="s6">القيمة الفارغة NULL</h2>
+<p>الـ <b>NULL</b> قيمة غير متاحة أو غير معيّنة أو غير معروفة أو غير منطبقة. وهي <b>مش</b> صفر و<b>مش</b> مسافة.</p>
+<div class="note"><b>قاعدة ذهبية:</b> أي تعبير حسابي فيه NULL نتيجته NULL. يعني <code>12 * salary * commission_pct</code> بيساوي NULL لو الـ commission_pct فاضية.</div>
+
+<h2 id="s7">الأسماء البديلة (Column Aliases)</h2>
+<p>الـ alias بيعيد تسمية عنوان العمود، ومفيد جدًا مع الحسابات. بييجي بعد اسم العمود مباشرة، وممكن تكتب <code>AS</code> بينهم أو تسيبها.</p>
+<pre><code>SELECT last_name AS name, commission_pct comm
+FROM   employees;
+
+SELECT last_name "Name", salary * 12 "Annual Salary"
+FROM   employees;</code></pre>
+<div class="note">لو الـ alias فيه مسافة أو رموز خاصة أو حروف حساسة، لازم تحطه بين <b>علامتي تنصيص مزدوجة</b> <code>" "</code>. من غيرهم الأمر بيفشل.</div>
+
+<h2 id="s8">دمج النصوص (Concatenation)</h2>
+<p>العملية <code>||</code> بتربط عمود أو نص بعمود تاني وتطلّع عمود نصي واحد:</p>
+<pre><code>SELECT last_name || job_id AS "Employees"
+FROM   employees;</code></pre>
+<h3>النصوص الحرفية (Literals)</h3>
+<p>أي حرف أو رقم أو تاريخ مكتوب في الأمر نفسه. النصوص والتواريخ لازم تكون بين <b>علامات تنصيص فردية</b> <code>' '</code>، وبتتكرر مع كل صف بيظهر في النتيجة.</p>
+<pre><code>SELECT last_name || ' is a ' || job_id AS "Employee Details"
+FROM   employees;</code></pre>
+
+<h2 id="s9">إزالة التكرار: DISTINCT</h2>
+<p>العرض الافتراضي بيشمل كل الصفوف حتى المكرّرة، والـ <code>DISTINCT</code> بتمنع التكرار:</p>
+<pre><code>SELECT department_id FROM employees;            -- فيها تكرار
+SELECT DISTINCT department_id FROM employees;   -- بدون تكرار</code></pre>
+
+<h2 id="s10">عرض هيكل الجدول: DESCRIBE</h2>
+<pre><code>DESCRIBE employees;</code></pre>
+<p>أو من شجرة الاتصالات تختار الجدول وتفتح تاب <b>Columns</b>. الأمر بيعرض الأعمدة وأنواعها وهل تقبل NULL.</p>
+
+<h2 id="s11">الخلاصة</h2>
+<pre><code>SELECT * | {[DISTINCT] column | expression [alias], ...}
+FROM   table;</code></pre>
+<h2>مصطلحات المحاضرة</h2>
+<table class="tbl">
+<tr><th>المصطلح</th><th>معناه</th></tr>
+<tr><td><code>DML / DDL / DCL</code></td><td>فئات أوامر SQL</td></tr>
+<tr><td><code>Projection</code></td><td>اختيار أعمدة</td></tr>
+<tr><td><code>Selection</code></td><td>اختيار صفوف</td></tr>
+<tr><td><code>Alias</code></td><td>اسم بديل</td></tr>
+<tr><td><code>Literal</code></td><td>نص/قيمة حرفية</td></tr>
+<tr><td><code>DISTINCT</code></td><td>إزالة التكرار</td></tr>
+<tr><td><code>DESCRIBE</code></td><td>عرض هيكل الجدول</td></tr>
+</table>
+  </article>
+
+  <aside class="side">
+    <div class="panel">
+      <h4>السلايدات</h4>
+      <div class="row"><span>عدد السلايدات</span><b>34</b></div>
+      <div class="row"><span>حجم الملف</span><b>633 KB</b></div>
+      <div class="row"><span>النوع</span><b>معمل</b></div>
+      <div class="slides-frame" id="slides-box">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+          <p>افتح السلايدات هنا واقراها من غير ما تسيب الصفحة</p>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" data-slides="viewer.html?file=files/lab-01-1-select.pdf&title=Retrieving%20Data%20Using%20the%20SQL%20SELECT%20Statement">اعرض السلايدات</button>
+      <a class="btn btn-ghost full-btn" href="files/lab-01-1-select.pdf" target="_blank" rel="noopener">تحميل الـ PDF</a>
+    </div>
+
+    <div class="panel">
+      <h4>محتويات الصفحة</h4>
+      <div class="toc">
+<a href="#s1">فئات أوامر SQL</a>
+<a href="#s2">قدرات SELECT</a>
+<a href="#s3">الشكل الأساسي</a>
+<a href="#s4">قواعد كتابة أوامر SQL</a>
+<a href="#s5">التعبيرات الحسابية</a>
+<a href="#s6">القيمة الفارغة NULL</a>
+<a href="#s7">الأسماء البديلة (Column Aliases)</a>
+<a href="#s8">دمج النصوص (Concatenation)</a>
+<a href="#s9">إزالة التكرار: DISTINCT</a>
+<a href="#s10">عرض هيكل الجدول: DESCRIBE</a>
+      </div>
+    </div>
+
+    <div class="panel" style="background:linear-gradient(180deg, rgba(216,168,80,.08), rgba(216,168,80,.02)); border-color:rgba(216,168,80,.22)">
+  <h4>أهم النقاط قبل الامتحان</h4>
+  <ul style="list-style:none; display:grid; gap:9px">
+  <li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>NULL مش صفر ومش مسافة، وأي عملية حسابية معاها نتيجتها NULL.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>الـ alias اللي فيه مسافة لازم بين علامتي تنصيص مزدوجة.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>دمج النصوص بـ || مش + (الـ + في Oracle للحساب).</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>DISTINCT بتشيل الصفوف المكرّرة من النتيجة.</li>
+<li style="font-size:13.5px; color:#e4d6bb; padding-inline-start:16px; position:relative"><span style="position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold)"></span>أولوية العمليات: الضرب والقسمة قبل الجمع والطرح، والأقواس بتغيّر الترتيب.</li>
+  </ul>
+</div>
+  </aside>
+</main>
+
+<div class="wrap">
+<div class="pager"><a href="lecture-13.html"><div class="k">السابق</div><div class="t">13. Operating Systems and Windows</div></a><a class="next" href="lab-01-2.html"><div class="k">التالي</div><div class="t">02. Restricting and Sorting Data</div></a></div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
