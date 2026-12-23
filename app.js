@@ -27,6 +27,27 @@
     if (q && q.parentNode === box) box.insertBefore(l, q); else box.appendChild(l);
   });
 
+  // Logo in the nav (replaces the 101 tile) and the favicon
+  document.querySelectorAll('.brand-mark').forEach(function (m) {
+    if (m.querySelector('img')) return;
+    m.style.background = 'transparent';
+    m.style.padding = '0';
+    m.style.overflow = 'hidden';
+    m.innerHTML = '<img src="logo-nav.png" alt="IT Study" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:block">';
+  });
+  var icon = document.querySelector('link[rel="icon"]');
+  if (icon) { icon.href = 'logo-icon.png'; icon.type = 'image/png'; }
+
+  // Footer credit
+  var foot = document.querySelector('footer .foot');
+  if (foot && !foot.querySelector('.credit')) {
+    var cr = document.createElement('p');
+    cr.className = 'credit';
+    cr.style.cssText = 'margin:6px 0 0;font-size:12.5px;color:var(--muted-2);letter-spacing:.4px';
+    cr.textContent = 'Made By Basel Ayman · IT STUDY';
+    foot.appendChild(cr);
+  }
+
   // Mobile drawer
   var burger = document.querySelector('.burger');
   var drawer = document.querySelector('.drawer');
