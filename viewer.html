@@ -40,10 +40,22 @@
 
   // Documents shown as pre-rendered page images (crisp Arabic, no PDF text shaping)
   var DOCS = {
-    'answer-key': { dir: 'files/key/', pages: 15, title: 'مفتاح الإجابة', pdf: 'files/answer-key.pdf' }
+    'answer-key': { dir: 'files/key/', pages: 15, title: 'مفتاح الإجابة', pdf: 'files/answer-key.pdf' },
+    'html-css': { view: 'r-html-css.pdf', pdf: 'files/html-css-review.pdf', pages: 38, title: 'مراجعة HTML و CSS' },
+    'summary': { view: 'r-summary.pdf', pdf: 'files/summary.pdf', pages: 17, title: 'ملخص المادة كامل' },
+    'question-bank': { view: 'r-bank.pdf', pdf: 'files/question-bank.pdf', pages: 20, title: 'بنك أسئلة — ١٠٠ سؤال' },
+    'practice-exam': { view: 'r-exam.pdf', pdf: 'files/practice-exam.pdf', pages: 7, title: 'امتحان تدريبي — ٤٠ سؤال' },
+    'sql-practice': { view: 'r-sql.pdf', pdf: 'files/sql-practice.pdf', pages: 8, title: 'تدريب SQL — ٣٦ سؤال' }
   };
 
-  if (docKey && DOCS[docKey]) {
+  var dlTarget = null;
+  if (docKey && DOCS[docKey] && DOCS[docKey].view) {
+    var DV = DOCS[docKey];
+    file = DV.view;
+    dlTarget = DV.pdf;
+    if (!title) title = DV.title;
+  }
+  if (docKey && DOCS[docKey] && !DOCS[docKey].view) {
     var D = DOCS[docKey];
     var pagesEl = document.getElementById('pages');
     var st = document.getElementById('vstatus');
@@ -96,7 +108,7 @@
     document.getElementById('vtitle').textContent = title;
     document.title = title + ' — CS 101';
   }
-  dl.href = file;
+  dl.href = dlTarget || file;
 
   if (!window.pdfjsLib) {
     status.innerHTML = 'مش قادر أحمّل قارئ الـ PDF دلوقتي.<br><a href="' + file + '" style="color:#f0cd8a">افتح الملف مباشرة</a>';
