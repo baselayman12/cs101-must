@@ -773,3 +773,28 @@ html[data-theme="light"] .theme-toggle .ic-moon { display: block; }
 }
 html[data-theme="dark"] .theme-toggle .ic-sun { display: block; }
 html[data-theme="dark"] .theme-toggle .ic-moon { display: none; }
+
+/* hardcoded dark-theme text colours that must flip in the light palette */
+html[data-theme="light"] .prose p,
+html[data-theme="light"] .prose li,
+html[data-theme="light"] .qrow span { color: #3b3529; }
+html[data-theme="light"] .prose td,
+html[data-theme="light"] .prose th { color: #2f2a20; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .prose p,
+  html:not([data-theme="dark"]) .prose li,
+  html:not([data-theme="dark"]) .qrow span { color: #3b3529; }
+  html:not([data-theme="dark"]) .prose td,
+  html:not([data-theme="dark"]) .prose th { color: #2f2a20; }
+}
+
+html[data-theme="light"] .note { color: #4a4130; }
+html[data-theme="light"] table.tbl th { color: #2f2a20; }
+html[data-theme="light"] .viewer-bar .vbtn,
+html[data-theme="light"] .viewer-bar .title { color: #2f2a20; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .note { color: #4a4130; }
+  html:not([data-theme="dark"]) table.tbl th { color: #2f2a20; }
+  html:not([data-theme="dark"]) .viewer-bar .vbtn,
+  html:not([data-theme="dark"]) .viewer-bar .title { color: #2f2a20; }
+}
