@@ -857,3 +857,14 @@ html[data-theme="light"] .qa summary b { color: #8a6216; background: rgba(176, 1
   html:not([data-theme="dark"]) .qrow b,
   html:not([data-theme="dark"]) .qa summary b { color: #8a6216; background: rgba(176, 125, 31, 0.16); }
 }
+
+html[data-theme="light"] .prose pre code { color: #23364d; }
+html[data-theme="light"] table.tbl td { color: #3b3529; }
+html[data-theme="light"] table.tbl th { background: rgba(38, 30, 14, 0.05); }
+html[data-theme="light"] .note b { color: #8a6216; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .prose pre code { color: #23364d; }
+  html:not([data-theme="dark"]) table.tbl td { color: #3b3529; }
+  html:not([data-theme="dark"]) table.tbl th { background: rgba(38, 30, 14, 0.05); }
+  html:not([data-theme="dark"]) .note b { color: #8a6216; }
+}
