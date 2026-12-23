@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عن المادة — CS 101</title>
+<meta name="description" content="بيانات مادة CS 101 وجدول امتحان الفاينل: كل نطاق أرقام جلوس وقاعته.">
+<meta name="theme-color" content="#070a10">
+<link rel="icon" type="image/png" href="logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">101</span>
+      <span class="brand-txt"><b>CS 101</b><span>MUST · IT</span></span>
+    </a>
+    <nav class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="lectures.html">المحاضرات</a>
+        <a href="sql.html">SQL</a>
+        <a href="questions.html">الأسئلة</a>
+    </nav>
+    <span class="nav-pill"><i></i> الفاينل ٢٧/١٢ · ٥ م</span>
+    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer">
+      <a href="index.html">الرئيسية</a>
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+  </div>
+</header>
+
+<style>
+table.tbl td, table.tbl th { text-align: center; }
+table.tbl td code { direction: ltr; unicode-bidi: isolate; display: inline-block; font-size: 13.5px; }
+</style>
+<section class="wrap page-head">
+  <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>عن المادة</span></div>
+  <h1>عن المادة</h1>
+  <p class="dek">بيانات المادة وجدول امتحان الفاينل — نطاقات أرقام الجلوس والقاعات زي ما هي في جدول الكلية.</p>
+</section>
+
+<main class="wrap layout" style="grid-template-columns:1fr">
+  <div>
+
+    <div class="panel" style="padding:24px">
+      <h4>بيانات المادة</h4>
+      <div class="row"><span>كود المادة</span><b>CS 101</b></div>
+      <div class="row"><span>اسم المادة</span><b style="font-family:var(--font)">مقدمة في علوم الحاسب — Introduction to Computer Science</b></div>
+      <div class="row"><span>الكلية</span><b style="font-family:var(--font)">تكنولوجيا المعلومات — جامعة مصر للعلوم والتكنولوجيا</b></div>
+      <div class="row"><span>الفصل الدراسي</span><b style="font-family:var(--font)">خريف ٢٠٢٦ / ٢٠٢٧</b></div>
+      <div class="row"><span>موعد الامتحان</span><b style="font-family:var(--font)">الأحد ٢٧ / ١٢ / ٢٠٢٦ — ٥:٠٠ إلى ٧:٠٠ مساءً</b></div>
+    </div>
+
+    <h2 style="font-size:21px; font-weight:800; margin:36px 0 6px">توزيع الدرجات</h2>
+    <p style="color:var(--muted); font-size:14px; margin-bottom:16px">درجات الفاينل الستين موزّعة كده — زي ما الدكتور كتبها.</p>
+    <table class="tbl">
+      <tr><th>الجزء</th><th>الدرجة</th></tr>
+      <tr><td style="font-family:var(--font)">Essay — Database</td><td><b>١٠</b></td></tr>
+      <tr><td style="font-family:var(--font)">Coding — SQL</td><td><b>١٠</b></td></tr>
+      <tr><td style="font-family:var(--font)">MCQ — SQL</td><td><b>٥</b></td></tr>
+      <tr><td style="font-family:var(--font)">Essay — Network</td><td><b>١٠</b></td></tr>
+      <tr><td style="font-family:var(--font)">World Wide Web</td><td><b>٥</b></td></tr>
+      <tr><td style="font-family:var(--font)">SDLC</td><td><b>١٠</b></td></tr>
+      <tr><td style="font-family:var(--font)">Software</td><td><b>١٠</b></td></tr>
+      <tr><td><b>الإجمالي</b></td><td><b>٦٠</b></td></tr>
+    </table>
+
+    <h2 style="font-size:21px; font-weight:800; margin:36px 0 6px">جدول الامتحان</h2>
+    <p style="color:var(--muted); font-size:14px; margin-bottom:16px">دوّر على رقم جلوسك في العمود الأول، والقاعة اللي قصاده هي قاعتك.</p>
+
+    <table class="tbl">
+      <tr><th>من</th><th>إلى</th><th>القاعة</th></tr>
+      <tr><td><code>89636</code></td><td><code>200066809</code></td><td><code>117 TH SS</code></td></tr>
+<tr><td><code>200066914</code></td><td><code>200080507</code></td><td><code>115A TH SS</code></td></tr>
+<tr><td><code>200080946</code></td><td><code>200089455</code></td><td><code>115B TH SS</code></td></tr>
+<tr><td><code>200089458</code></td><td><code>200092491</code></td><td><code>220 TH SS</code></td></tr>
+<tr><td><code>200092494</code></td><td><code>200092626</code></td><td><code>421 TH SS</code></td></tr>
+<tr><td><code>200092627</code></td><td><code>200093554</code></td><td><code>422 TH SS</code></td></tr>
+<tr><td><code>200093555</code></td><td><code>200094127</code></td><td><code>423 TH SS</code></td></tr>
+<tr><td><code>200094128</code></td><td><code>200099415</code></td><td><code>260 TH MC</code></td></tr>
+<tr><td><code>200099419</code></td><td><code>200101413</code></td><td><code>501 TH MC</code></td></tr>
+<tr><td><code>200101414</code></td><td><code>200103727</code></td><td><code>502 TH MC</code></td></tr>
+<tr><td><code>200103733</code></td><td><code>200104453</code></td><td><code>207 R SS</code></td></tr>
+<tr><td><code>200104457</code></td><td><code>200105017</code></td><td><code>208 R SS</code></td></tr>
+<tr><td><code>200105019</code></td><td><code>200106044</code></td><td><code>210 R SS</code></td></tr>
+<tr><td><code>200106264</code></td><td><code>200107067</code></td><td><code>211 R SS</code></td></tr>
+<tr><td><code>200107117</code></td><td><code>200109136</code></td><td><code>212 R SS</code></td></tr>
+    </table>
+    <p style="color:var(--muted-2); font-size:12.5px; margin-top:-6px">المصدر: جدول امتحانات الاختبار النهائي للفصل الدراسي الأول خريف ٢٠٢٦/٢٠٢٧ — كلية تكنولوجيا المعلومات. النطاقات والقاعات منقولة زي ما هي.</p>
+
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <p class="credit" style="margin:6px 0 0; font-size:12.5px; color:var(--muted-2); letter-spacing:.4px">Made By Basel Ayman · IT STUDY</p>
+    <div class="links">
+      <a href="lectures.html">المحاضرات</a>
+      <a href="sql.html">SQL</a>
+      <a href="questions.html">الأسئلة</a>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
