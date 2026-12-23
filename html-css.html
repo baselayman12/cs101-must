@@ -6,7 +6,7 @@
 <title>HTML & CSS — CS 101</title>
 <meta name="description" content="مراجعة كاملة لمحتوى ملفات المعامل: HTML و CSS في ٣٨ صفحة، مع ٤١ سؤال تدريب بالحلول.">
 <meta name="theme-color" content="#070a10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d8a850'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='%2317120a' text-anchor='middle'%3E101%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -42,6 +42,16 @@
 .partrow b{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;background:rgba(216,168,80,.14);color:var(--gold-2)}
 .partrow span{flex:1;font-size:14.5px;color:#dfe7f1;text-align:right}
 .partrow em{font-style:normal;font-size:11.5px;color:var(--muted-2);white-space:nowrap}
+.qa-list{display:grid;gap:9px}
+.qa{border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);border-radius:12px;overflow:hidden}
+.qa[open]{border-color:rgba(216,168,80,.4);background:rgba(216,168,80,.05)}
+.qa summary{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary b{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:rgba(216,168,80,.14);color:var(--gold-2)}
+.qa summary span{flex:1;font-size:14.5px;color:#e8eef6;text-align:right;line-height:1.75}
+.qa summary em{font-style:normal;font-size:11px;color:var(--muted-2);white-space:nowrap;padding-top:4px}
+.qa .ans{padding:0 15px 14px 15px;margin-inline-start:38px;font-size:14px;color:var(--muted);line-height:1.95;border-top:1px solid rgba(216,168,80,.12);padding-top:12px}
+.qa .ans code{direction:ltr; unicode-bidi:isolate; font-size:12.5px; color:#f0cd8a; background:rgba(255,255,255,.04); padding:1px 5px; border-radius:5px}
 </style>
 <section class="wrap page-head">
   <div class="crumb"><a href="index.html">الرئيسية</a> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> <span>HTML &amp; CSS</span></div>
@@ -80,6 +90,185 @@
     <b>قبل الامتحان:</b> آخر الملف فيه ملاحق مهمة — جدول بكل الوسوم القديمة وبديلها الحديث، وقائمة بالأخطاء المطبعية الموجودة في شرائح الدكتور نفسها. لو شفتها في الشريحة اكتب الكود الصحيح مش زي ما هي.
   </div>
 
+
+  <div class="sec-head" style="margin-top:52px">
+    <div>
+      <h2>٤١ سؤال تدريب</h2>
+      <p>أسئلة شبه الكويز اللي في آخر المراجعة، سؤال سؤال. دوس على السؤال يفتح لك الإجابة — جرّب تجاوب الأول.</p>
+    </div>
+  </div>
+
+  <div class="qa-list">
+      <details class="qa">
+        <summary><b>1</b><span>ما اختصار HTML وما وظيفتها؟</span><em>ص 29</em></summary>
+        <div class="ans">HyperText Markup Language؛ اللغة القياسية لإنشاء صفحات الويب، وتصف بنية الصفحة بعناصر تخبر المتصفح كيف يعرض المحتوى.</div>
+      </details>
+      <details class="qa">
+        <summary><b>2</b><span>مِمّ يتكون عنصر HTML؟</span><em>ص 29</em></summary>
+        <div class="ans">من وسم بداية ومحتوى ووسم نهاية: <code>&lt;tagname&gt; Content goes here... &lt;/tagname&gt;</code></div>
+      </details>
+      <details class="qa">
+        <summary><b>3</b><span>أين يجب أن يظهر إعلان <code>&lt;!DOCTYPE html&gt;</code> وكم مرة؟ وهل هو حساس لحالة الأحرف؟</span><em>ص 29</em></summary>
+        <div class="ans">مرة واحدة فقط في أعلى الصفحة قبل أي وسم HTML، وهو غير حساس لحالة الأحرف.</div>
+      </details>
+      <details class="qa">
+        <summary><b>4</b><span>ما العنصران الرئيسيان في أي مستند HTML وما وظيفة كل منهما؟</span><em>ص 29</em></summary>
+        <div class="ans"><code>&lt;HEAD&gt;</code>: معلومات إعداد للمتصفح والصفحة (العنوان، الأنماط، السكريبتات). <code>&lt;BODY&gt;</code>: المحتوى الفعلي الذي يظهر في الصفحة.</div>
+      </details>
+      <details class="qa">
+        <summary><b>5</b><span>اذكر ثلاث فوائد لعنصر <code>&lt;title&gt;</code>.</span><em>ص 29</em></summary>
+        <div class="ans">يحدد عنوانًا في شريط أدوات المتصفح، ويوفر عنوانًا عند إضافة الصفحة للمفضلة، ويعرض عنوانًا في نتائج محركات البحث.</div>
+      </details>
+      <details class="qa">
+        <summary><b>6</b><span>صح أم خطأ: وسوم HTML حساسة لحالة الأحرف.</span><em>ص 29</em></summary>
+        <div class="ans">خطأ. الوسوم غير حساسة لحالة الأحرف، لكن يُنصح بالأحرف الصغيرة.</div>
+      </details>
+      <details class="qa">
+        <summary><b>7</b><span>ما الترتيب الصحيح لإغلاق الوسوم المتداخلة؟</span><em>ص 29</em></summary>
+        <div class="ans">ترتيب LIFO: آخر وسم يُفتح هو أول وسم يُغلق، والوسوم لا يمكن أن تتقاطع.</div>
+      </details>
+      <details class="qa">
+        <summary><b>8</b><span>أي وسم يعرّف أكبر عنوان وأي وسم يعرّف أصغر عنوان؟</span><em>ص 29</em></summary>
+        <div class="ans"><code>&lt;h1&gt;</code> الأكثر أهمية والأكبر، و<code>&lt;h6&gt;</code> الأقل أهمية والأصغر.</div>
+      </details>
+      <details class="qa">
+        <summary><b>9</b><span>ما وظيفة وسمَي <code>&lt;BR&gt;</code> و<code>&lt;HR&gt;</code>؟</span><em>ص 30</em></summary>
+        <div class="ans"><code>&lt;BR&gt;</code> يفرض سطرًا جديدًا، و<code>&lt;HR&gt;</code> يرسم خطًا فاصلًا بين أقسام الصفحة.</div>
+      </details>
+      <details class="qa">
+        <summary><b>10</b><span>صح أم خطأ: إذا كتبت عدة مسافات بين كلمتين في المصدر، سيعرضها المتصفح كلها.</span><em>ص 30</em></summary>
+        <div class="ans">خطأ. المسافات والأسطر الزائدة تُتجاهل، ويعرض المتصفح مسافة واحدة فقط بين الكلمات.</div>
+      </details>
+      <details class="qa">
+        <summary><b>11</b><span>ما الفرق بين <code>&lt;EM&gt;</code> و<code>&lt;STRONG&gt;</code>؟</span><em>ص 30</em></summary>
+        <div class="ans"><code>&lt;EM&gt;</code> وسم تأكيد يظهر عادة مائلًا، و<code>&lt;STRONG&gt;</code> وسم تأكيد قوي يظهر عادة عريضًا.</div>
+      </details>
+      <details class="qa">
+        <summary><b>12</b><span>أي وسم يعرض النص كما كُتب تمامًا بالمسافات والأسطر؟</span><em>ص 30</em></summary>
+        <div class="ans"><code>&lt;PRE&gt;</code> (نص مُنسَّق مسبقًا).</div>
+      </details>
+      <details class="qa">
+        <summary><b>13</b><span>اكتب صيغة وسم الرابط في HTML.</span><em>ص 30</em></summary>
+        <div class="ans"><code>&lt;a href="url"&gt;link text&lt;/a&gt;</code></div>
+      </details>
+      <details class="qa">
+        <summary><b>14</b><span>كيف تنشئ رابطًا ينتقل إلى موضع داخل نفس الصفحة؟</span><em>ص 30</em></summary>
+        <div class="ans">باستخدام <code>&lt;a href="#C4"&gt;</code> للانتقال إلى موضع معرَّف بـ <code>&lt;a name="C4"&gt;</code> أو <code>id="C4"</code> بالطريقة الحديثة.</div>
+      </details>
+      <details class="qa">
+        <summary><b>15</b><span>في روابط mailto، بماذا يجب استبدال المسافات بين الكلمات ولماذا؟</span><em>ص 30</em></summary>
+        <div class="ans">بـ <code>%20</code> حتى يعرض المتصفح النص بشكل صحيح. مثال: <code>mailto:someone@microsoft.com?subject=Hello%20again</code></div>
+      </details>
+      <details class="qa">
+        <summary><b>16</b><span>لماذا وسم <code>&lt;img&gt;</code> يوصف بأنه فارغ؟ وما سمتاه المطلوبتان؟</span><em>ص 30</em></summary>
+        <div class="ans">لأنه يحتوي على سمات فقط وليس له وسم إغلاق. السمتان المطلوبتان: <code>src</code> لمسار الصورة و<code>alt</code> للنص البديل.</div>
+      </details>
+      <details class="qa">
+        <summary><b>17</b><span>متى يعرض المتصفح قيمة سمة <code>alt</code>؟</span><em>ص 30</em></summary>
+        <div class="ans">عندما لا يجد المتصفح الصورة أو لا يستطيع عرضها، يعرض النص البديل مكانها.</div>
+      </details>
+      <details class="qa">
+        <summary><b>18</b><span>اكتب كود عرض صورة موجودة في مجلد فرعي اسمه <code>images</code>.</span><em>ص 31</em></summary>
+        <div class="ans"><code>&lt;img src="images/html5.gif" alt="HTML5 Icon"&gt;</code> — وللمجلد الأب: <code>&lt;img src="../images/html5.gif"&gt;</code></div>
+      </details>
+      <details class="qa">
+        <summary><b>19</b><span>اذكر أربعًا من صيغ الصور الشائعة المدعومة في كل المتصفحات.</span><em>ص 31</em></summary>
+        <div class="ans">APNG و GIF و ICO و JPEG و PNG و SVG (أي أربع منها).</div>
+      </details>
+      <details class="qa">
+        <summary><b>20</b><span>كيف تجعل صورة تطفو على يمين النص؟</span><em>ص 31</em></summary>
+        <div class="ans">بخاصية <code>float</code> في CSS: <code>style="float:right;width:42px;height:42px;"</code> داخل وسم img.</div>
+      </details>
+      <details class="qa">
+        <summary><b>21</b><span>ما وظيفة الوسمين <code>&lt;map&gt;</code> و<code>&lt;area&gt;</code>؟ وكيف يُربطان بالصورة؟</span><em>ص 31</em></summary>
+        <div class="ans"><code>&lt;map&gt;</code> يعرّف خريطة صورة (صورة فيها مناطق قابلة للنقر) و<code>&lt;area&gt;</code> يعرّف كل منطقة. الربط بسمة <code>usemap="#workmap"</code> في img مع <code>name="workmap"</code> في map.</div>
+      </details>
+      <details class="qa">
+        <summary><b>22</b><span>لكي تغطي صورة الخلفية العنصر كاملًا مع ثباتها، اذكر الخصائص الثلاث وقيمها.</span><em>ص 31</em></summary>
+        <div class="ans"><code>background-image: url(...);</code> و<code>background-repeat: no-repeat;</code> و<code>background-attachment: fixed;</code> مع <code>background-size: cover;</code></div>
+      </details>
+      <details class="qa">
+        <summary><b>23</b><span>صح أم خطأ: عناصر القائمة المرتبة تُعرَّف بوسم مختلف عن عناصر القائمة غير المرتبة.</span><em>ص 31</em></summary>
+        <div class="ans">خطأ. كلتاهما تستخدم <code>&lt;li&gt;</code> لكل عنصر؛ الفرق في وسم الحاوية: <code>&lt;ol&gt;</code> للمرتبة و<code>&lt;ul&gt;</code> لغير المرتبة.</div>
+      </details>
+      <details class="qa">
+        <summary><b>24</b><span>كيف تجعل قائمة مرتبة تبدأ ترقيمها من ٥؟ وكيف تجعل عناصرها بالحروف الكبيرة؟</span><em>ص 31</em></summary>
+        <div class="ans"><code>&lt;OL TYPE=1 START=5&gt;</code> للبدء من ٥، و<code>&lt;ol type="A"&gt;</code> للحروف الكبيرة.</div>
+      </details>
+      <details class="qa">
+        <summary><b>25</b><span>اشرح وظيفة الوسوم <code>&lt;dl&gt;</code> و<code>&lt;dt&gt;</code> و<code>&lt;dd&gt;</code>.</span><em>ص 31</em></summary>
+        <div class="ans"><code>&lt;dl&gt;</code> يعرّف قائمة التعريف، و<code>&lt;dt&gt;</code> يعرّف المصطلح (الاسم)، و<code>&lt;dd&gt;</code> يصف كل مصطلح.</div>
+      </details>
+      <details class="qa">
+        <summary><b>26</b><span>ما الفرق بين <code>&lt;td&gt;</code> و<code>&lt;th&gt;</code>؟ وكيف تضيف إطارًا للجدول؟</span><em>ص 31</em></summary>
+        <div class="ans"><code>&lt;td&gt;</code> خلية بيانات و<code>&lt;th&gt;</code> خلية عنوان (عريضة ومتوسطة افتراضيًا). الإطار بسمة <code>border</code> (القديمة) أو بخاصية <code>border</code> في CSS.</div>
+      </details>
+      <details class="qa">
+        <summary><b>27</b><span>خلية تمتد على عمودين وأخرى تمتد على صفين: اكتب الكود.</span><em>ص 32</em></summary>
+        <div class="ans"><code>&lt;th colspan="2"&gt;Name&lt;/th&gt;</code> و<code>&lt;th rowspan="2"&gt;Phone&lt;/th&gt;</code> — قيمة colspan عدد الأعمدة وقيمة rowspan عدد الصفوف.</div>
+      </details>
+      <details class="qa">
+        <summary><b>28</b><span>ما وظيفة عنصر <code>&lt;div&gt;</code>؟</span><em>ص 32</em></summary>
+        <div class="ans">حاوية لعناصر HTML أخرى، تُستخدم مع CSS لتنسيق كتل من المحتوى. ليس له سمات مطلوبة لكن <code>style</code> و<code>class</code> و<code>id</code> شائعة معه.</div>
+      </details>
+      <details class="qa">
+        <summary><b>29</b><span>اذكر أنواع input الأربعة الرئيسية ووظيفة كل نوع.</span><em>ص 32</em></summary>
+        <div class="ans"><code>text</code>: نص سطر واحد. <code>radio</code>: اختيار واحد من عدة اختيارات. <code>checkbox</code>: اختيار صفر أو أكثر. <code>submit</code>: زر إرسال النموذج. (و<code>password</code> لكلمة المرور و<code>button</code> لزر عادي).</div>
+      </details>
+      <details class="qa">
+        <summary><b>30</b><span>كيف يرتبط وسم <code>&lt;label&gt;</code> بحقل الإدخال؟</span><em>ص 32</em></summary>
+        <div class="ans">سمة <code>for</code> في label يجب أن تساوي سمة <code>id</code> في عنصر input.</div>
+      </details>
+      <details class="qa">
+        <summary><b>31</b><span>ماذا يحدث إذا حُذفت سمة <code>action</code> من النموذج؟ وما القيمتان الممكنتان لسمة <code>method</code>؟</span><em>ص 32</em></summary>
+        <div class="ans">يُضبط الإجراء على الصفحة الحالية. و<code>method</code> تأخذ GET أو POST.</div>
+      </details>
+      <details class="qa">
+        <summary><b>32</b><span>ما وظيفة سمة <code>checked</code> في input؟</span><em>ص 32</em></summary>
+        <div class="ans">تجعل خيار radio (أو checkbox) محددًا مسبقًا عند فتح الصفحة.</div>
+      </details>
+      <details class="qa">
+        <summary><b>33</b><span>ما الفرق بين XML و HTML؟</span><em>ص 32</em></summary>
+        <div class="ans">XML صُمم لوصف البيانات والتركيز على ما هي البيانات؛ HTML صُمم لعرض البيانات والتركيز على كيف تبدو.</div>
+      </details>
+      <details class="qa">
+        <summary><b>34</b><span>رقّم إصدارات HTML الأربعة بالترتيب مع سنواتها وجهاتها.</span><em>ص 32</em></summary>
+        <div class="ans">HTML 1 سنة 1989 (Berners-Lee)، HTML 2.0 سنة 1994 (IETF)، HTML 3.2 سنة 1996 (W3C)، HTML 4.0 سنة 1997 (W3C).</div>
+      </details>
+      <details class="qa">
+        <summary><b>35</b><span>اذكر الطرق الثلاثة لإضافة CSS إلى صفحة HTML.</span><em>ص 32</em></summary>
+        <div class="ans"><b>Inline</b>: بسمة <code>style</code> داخل العنصر. <b>Internal</b>: بعنصر <code>&lt;style&gt;</code> داخل <code>&lt;head&gt;</code>. <b>External</b>: بملف CSS خارجي يُربط بوسم <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>.</div>
+      </details>
+      <details class="qa">
+        <summary><b>36</b><span>مِمّ تتكون قاعدة CSS؟ اكتب مثالًا.</span><em>ص 33</em></summary>
+        <div class="ans">من محدد (selector) وكتلة إعلانات (declaration block). مثال: <code>p { color: red; text-align: center; }</code></div>
+      </details>
+      <details class="qa">
+        <summary><b>37</b><span>اكتب محدد CSS يجعل العنصر الذي معرِّفه <code>para1</code> أحمر ومتوسطًا، وآخر يجعل كل عناصر الفئة <code>center</code> كذلك.</span><em>ص 33</em></summary>
+        <div class="ans"><code>#para1 { text-align: center; color: red; }</code> و<code>.center { text-align: center; color: red; }</code></div>
+      </details>
+      <details class="qa">
+        <summary><b>38</b><span>كيف تجمع عدة محددات في قاعدة واحدة؟ ولماذا؟</span><em>ص 33</em></summary>
+        <div class="ans">بفصل المحددات بفاصلة: <code>h1, h2, p { ... }</code> لتقليل الكود عندما تتشارك العناصر نفس التنسيق.</div>
+      </details>
+      <details class="qa">
+        <summary><b>39</b><span>اذكر الطرق الثلاث لكتابة اللون الأحمر في CSS.</span><em>ص 33</em></summary>
+        <div class="ans">بالاسم <code>red</code>، وبالصيغة <code>rgb(255,0,0)</code>، وبالصيغة الست عشرية <code>#FF0000</code>.</div>
+      </details>
+      <details class="qa">
+        <summary><b>40</b><span>صح أم خطأ: معرِّف id يمكن أن يتكرر في الصفحة الواحدة لأكثر من عنصر.</span><em>ص 33</em></summary>
+        <div class="ans">خطأ. معرِّف id يجب أن يكون فريدًا في الصفحة، لذلك يُستخدم محدد id لاختيار عنصر واحد فردي (بينما class يمكن أن تتكرر).</div>
+      </details>
+      <details class="qa">
+        <summary><b>41</b><span>ما ناتج هذا الكود؟ <code>&lt;P&gt;Learning HTML is a lot of &lt;BR&gt;fun!&lt;/P&gt;</code></span><em>ص 33</em></summary>
+        <div class="ans">فقرة «Learning HTML is a lot of» ثم كلمة «fun!» في سطر جديد أسفلها.</div>
+      </details>
+  </div>
+
+  <div class="note" style="margin-top:26px">
+    <b>المصدر:</b> الأسئلة دي من الجزء الثالث في المراجعة نفسها (ص ٢٩–٣٣) — <a href="viewer.html?doc=html-css&amp;back=html-css.html&amp;page=29" style="color:var(--gold-2)">افتحها في القارئ من هنا</a>.
+  </div>
+
   <div class="sec-head" style="margin-top:48px">
     <div>
       <h2>تدريب إضافي</h2>
@@ -95,6 +284,7 @@
 <footer>
   <div class="wrap foot">
     <p>CS 101 — مقدمة في علوم الحاسب · كلية تكنولوجيا المعلومات، جامعة مصر للعلوم والتكنولوجيا</p>
+    <p class="credit" style="margin:6px 0 0; font-size:12.5px; color:var(--muted-2); letter-spacing:.4px">Made By Basel Ayman · IT STUDY</p>
     <div class="links">
       <a href="lectures.html">المحاضرات</a>
       <a href="sql.html">SQL</a>
